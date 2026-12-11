@@ -7,13 +7,14 @@ import MuiMenu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
+import { alpha } from '@mui/material/styles';
 import { ChevronDown, MapPin, Plus, Map as MapIcon, Check } from 'lucide-react';
 import { useActiveTripOptional } from '@/contexts/ActiveTripContext';
 import { useSearchHistory, type SearchHistoryItem } from '@/hooks/useSearchHistory';
-import { tgShadow } from '@/theme/shadows';
 import { formatDateRange } from '@/lib/date';
 import { displayDestination } from '@/lib/cities/normalizeCity';
+import { minTap, radii, textScale } from '@/theme/standards';
+import { dropdownItemSx, dropdownPaperSx } from './navStyles';
 
 /** Short date range for a trip pill, e.g. "Jul 8–10" or "Jul 8 – Aug 2". */
 function tripDateRange(item: SearchHistoryItem): string | null {
@@ -29,13 +30,18 @@ function tripLabel(item: SearchHistoryItem): string {
  * ("Tokyo · Jul 8–10") and lets the user jump between recent trips, so the
  * whole product — and the contextual AI — stays anchored to one trip. Renders
  * nothing until there's an active trip the user has actually opened.
+ *
+ * `toolbar` sizing follows the desktop width tiers in Navigation.tsx:
+ * icon-only below lg, name (≤200px) from lg, name + dates (≤280px) from xl.
+ * `menu` (mobile menu) always shows name + dates.
  */
 export const TripSwitcher = memo(function TripSwitcher({
+  placement,
   onNavigate,
 }: {
+  placement: 'toolbar' | 'menu';
   onNavigate?: (href: string) => void;
 }) {
-  const theme = useTheme();
   const active = useActiveTripOptional();
   const activeTripId = active?.activeTripId ?? null;
   const { data: trips } = useSearchHistory({ limit: 8 });
@@ -51,6 +57,7 @@ export const TripSwitcher = memo(function TripSwitcher({
   // nav item covers the entry point; don't show an empty switcher.
   if (!activeTripId) return null;
 
+  const toolbar = placement === 'toolbar';
   const label = current ? tripLabel(current) : 'Current trip';
   const dateRange = current ? tripDateRange(current) : null;
 
@@ -69,42 +76,42 @@ export const TripSwitcher = memo(function TripSwitcher({
         aria-label={`Current trip: ${label}. Switch trip`}
         aria-haspopup="menu"
         aria-expanded={open}
-        sx={{
+        sx={(t) => ({
           display: 'inline-flex',
           alignItems: 'center',
-          gap: 0.75,
-          minHeight: 40,
-          maxWidth: 260,
-          borderRadius: 999,
-          border: `1px solid ${theme.palette.divider}`,
+          gap: 1,
+          minHeight: minTap,
+          minWidth: minTap,
+          maxWidth: toolbar ? { lg: 200, xl: 280 } : '100%',
+          borderRadius: radii.pill,
+          border: `1px solid ${t.palette.divider}`,
           bgcolor: 'background.paper',
-          pl: 1.25,
-          pr: 1,
-          py: 0.5,
+          // Compact chip while icon-only (toolbar below lg); roomier when named.
+          px: toolbar ? { xs: 1, lg: 2 } : 2,
+          fontFamily: 'inherit',
           cursor: 'pointer',
           transition: 'border-color 0.15s, background-color 0.15s',
           '&:hover': {
-            borderColor: alpha(theme.palette.primary.main, 0.4),
-            bgcolor: alpha(theme.palette.primary.main, 0.04),
+            borderColor: alpha(t.palette.primary.main, 0.4),
+            bgcolor: alpha(t.palette.primary.main, 0.04),
           },
-        }}
+        })}
       >
+        <Box component="span" sx={{ display: 'inline-flex', color: 'primary.main', flexShrink: 0 }}>
+          <MapPin size={16} aria-hidden />
+        </Box>
         <Box
-          component="span"
           sx={{
-            display: 'inline-flex',
-            color: 'primary.main',
-            flexShrink: 0,
+            minWidth: 0,
+            alignItems: 'baseline',
+            gap: 0.5,
+            display: toolbar ? { xs: 'none', lg: 'flex' } : 'flex',
           }}
         >
-          <MapPin size={15} aria-hidden />
-        </Box>
-        <Box sx={{ minWidth: 0, display: 'flex', alignItems: 'baseline', gap: 0.5 }}>
           <Box
             component="span"
             sx={{
-              fontSize: '0.9rem',
-              fontWeight: 600,
+              ...textScale.label,
               color: 'text.primary',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
@@ -117,12 +124,11 @@ export const TripSwitcher = memo(function TripSwitcher({
             <Box
               component="span"
               sx={{
-                fontSize: '0.8rem',
-                fontWeight: 500,
+                ...textScale.meta,
                 color: 'text.secondary',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
-                display: { xs: 'none', lg: 'inline' },
+                display: toolbar ? { xs: 'none', xl: 'inline' } : 'inline',
               }}
             >
               · {dateRange}
@@ -141,28 +147,18 @@ export const TripSwitcher = memo(function TripSwitcher({
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
         transformOrigin={{ vertical: 'top', horizontal: 'left' }}
         slotProps={{
-          paper: {
-            sx: {
-              mt: 1,
-              minWidth: 260,
-              maxWidth: 320,
-              borderRadius: 1.5,
-              border: (t) => `1px solid ${t.palette.divider}`,
-              boxShadow: (t) => tgShadow(t, 'dropdown'),
-              p: 0.5,
-            },
-          },
+          paper: { sx: [dropdownPaperSx, { minWidth: 264, maxWidth: 320 }] },
         }}
       >
         <Typography
           sx={{
-            px: 1.5,
-            py: 0.75,
-            fontSize: '0.6875rem',
+            ...textScale.meta,
+            px: 1,
+            py: 1,
             fontWeight: 600,
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
-            color: 'text.disabled',
+            color: 'text.secondary',
           }}
         >
           Your trips
@@ -177,12 +173,12 @@ export const TripSwitcher = memo(function TripSwitcher({
               href={`/trip/${t.search_id}`}
               prefetch
               onClick={() => go(`/trip/${t.search_id}`, t.search_id)}
-              sx={{ borderRadius: 1, py: 1, px: 1.5, gap: 1, alignItems: 'flex-start' }}
+              sx={[dropdownItemSx, { alignItems: 'flex-start' }]}
             >
               <Box sx={{ minWidth: 0, flex: 1 }}>
                 <Typography
                   sx={{
-                    fontSize: '0.9rem',
+                    ...textScale.label,
                     fontWeight: isCurrent ? 600 : 500,
                     color: 'text.primary',
                     whiteSpace: 'nowrap',
@@ -193,14 +189,14 @@ export const TripSwitcher = memo(function TripSwitcher({
                   {tripLabel(t)}
                 </Typography>
                 {range ? (
-                  <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary' }}>
+                  <Typography sx={{ ...textScale.meta, fontWeight: 400, color: 'text.secondary' }}>
                     {range}
                   </Typography>
                 ) : null}
               </Box>
               {isCurrent ? (
-                <Box component="span" sx={{ mt: 0.25, color: 'primary.main', flexShrink: 0 }}>
-                  <Check size={15} aria-hidden />
+                <Box component="span" sx={{ color: 'primary.main', flexShrink: 0 }}>
+                  <Check size={16} aria-hidden />
                 </Box>
               ) : null}
             </MenuItem>
@@ -212,9 +208,9 @@ export const TripSwitcher = memo(function TripSwitcher({
           href="/trip?new=1"
           prefetch
           onClick={() => go('/trip?new=1')}
-          sx={{ borderRadius: 1, py: 1, px: 1.5, gap: 1, fontSize: '0.9rem' }}
+          sx={[dropdownItemSx, { ...textScale.label, fontWeight: 500 }]}
         >
-          <Plus size={15} aria-hidden />
+          <Plus size={16} aria-hidden />
           New trip
         </MenuItem>
         <MenuItem
@@ -222,9 +218,9 @@ export const TripSwitcher = memo(function TripSwitcher({
           href="/history"
           prefetch
           onClick={() => go('/history')}
-          sx={{ borderRadius: 1, py: 1, px: 1.5, gap: 1, fontSize: '0.9rem' }}
+          sx={[dropdownItemSx, { ...textScale.label, fontWeight: 500 }]}
         >
-          <MapIcon size={15} aria-hidden />
+          <MapIcon size={16} aria-hidden />
           All trips
         </MenuItem>
       </MuiMenu>

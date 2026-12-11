@@ -29,7 +29,8 @@ export type TgShadowKey =
   | 'popup'
   | 'cluster'
   | 'transitLabel'
-  | 'markerLabel';
+  | 'markerLabel'
+  | 'segmentThumb';
 
 const lightShadows: Record<TgShadowKey, string> = {
   card:               '0 2px 8px rgba(34, 34, 34, 0.05)',
@@ -51,6 +52,8 @@ const lightShadows: Record<TgShadowKey, string> = {
   cluster:            '0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.12)',
   transitLabel:       '0 1px 2px rgba(0, 0, 0, 0.10)',
   markerLabel:        '0 1px 3px rgba(0, 0, 0, 0.5)',
+  // Raised "thumb" of a segmented control (active desktop nav section).
+  segmentThumb:       '0 0 0 1px rgba(34, 34, 34, 0.05), 0 1px 3px rgba(34, 34, 34, 0.10)',
 };
 
 const darkShadows: Record<TgShadowKey, string> = {
@@ -72,6 +75,7 @@ const darkShadows: Record<TgShadowKey, string> = {
   cluster:            '0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 12px rgba(0, 0, 0, 0.5)',
   transitLabel:       '0 1px 2px rgba(0, 0, 0, 0.5)',
   markerLabel:        '0 1px 3px rgba(0, 0, 0, 0.7)',
+  segmentThumb:       '0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(0, 0, 0, 0.45)',
 };
 
 type ThemeWithMode = { palette: { mode?: 'light' | 'dark' } };
