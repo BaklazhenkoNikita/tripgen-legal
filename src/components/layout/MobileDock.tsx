@@ -2,21 +2,18 @@
 
 import Link, { useLinkStatus } from 'next/link';
 import { useOptimisticNav } from '@/hooks/useOptimisticNav';
+import { ariaCurrentFor, matchesPath } from '@/lib/nav/paths';
 import { SignedIn } from '@clerk/nextjs';
-import {
-  BookOpen,
-  House,
-  MessageCircle,
-  Sparkles,
-  Map as MapIcon,
-  type LucideIcon,
-} from 'lucide-react';
+import { BookOpen, Compass, Luggage, Route, type LucideIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import { alpha } from '@mui/material/styles';
 import { useActiveTripOptional } from '@/contexts';
 import { useLastChatId } from '@/components/chat/lastChatStorage';
+import { AskPeriploIcon } from '@/components/chat/AskPeriploIcon';
+import { textScale } from '@/theme/standards';
+import { primaryText } from './navStyles';
 
 interface DockItem {
   href: string;
@@ -34,24 +31,25 @@ export function MobileDock() {
   // Mirrors the desktop IA (Explore / Plan / Trips / Guides / Ask Periplo).
   // Plan and Ask deep-link to the canonical destination (/trip/{id},
   // /chat/{lastChatId}) to skip the index-page redirect hop. Chat now has a
-  // home on mobile; the old Compass "/discover" folds under Ask Periplo.
+  // home on mobile; the old "/discover" folds under Ask Periplo. Icons match
+  // the desktop nav.
   const items = useMemo<readonly DockItem[]>(
     () => [
-      { href: '/explore', match: '/explore', label: 'Explore', icon: House },
+      { href: '/explore', match: '/explore', label: 'Explore', icon: Compass },
       {
         href: activeTripId ? `/trip/${activeTripId}` : '/trip',
         match: '/trip',
         label: 'Plan',
-        icon: Sparkles,
+        icon: Route,
         suppressHydration: true,
       },
-      { href: '/history', match: '/history', label: 'Trips', icon: MapIcon },
+      { href: '/history', match: '/history', label: 'Trips', icon: Luggage },
       { href: '/community', match: '/community', label: 'Guides', icon: BookOpen },
       {
         href: lastChatId ? `/chat/${lastChatId}` : '/chat',
         match: '/chat',
         label: 'Ask',
-        icon: MessageCircle,
+        icon: AskPeriploIcon,
         suppressHydration: true,
       },
     ],
@@ -59,7 +57,7 @@ export function MobileDock() {
   );
 
   const hrefs = useMemo(() => items.map((i) => i.href), [items]);
-  const { pathname, pendingHref, setPendingHref } = useOptimisticNav(hrefs);
+  const { activePath, setPendingHref } = useOptimisticNav(hrefs);
 
   return (
     <SignedIn>
@@ -94,10 +92,7 @@ export function MobileDock() {
           }}
         >
           {items.map(({ href, match, label, icon: Icon, suppressHydration }) => {
-            const active =
-              pendingHref === href ||
-              pathname === match ||
-              pathname.startsWith(match + '/');
+            const active = matchesPath(activePath, match);
             return (
               <Box component="li" key={match} sx={{ flex: 1 }}>
                 <Box
@@ -105,22 +100,23 @@ export function MobileDock() {
                   href={href}
                   prefetch
                   onClick={() => setPendingHref(href)}
-                  aria-current={active ? 'page' : undefined}
+                  aria-current={ariaCurrentFor(activePath, href, active)}
                   suppressHydrationWarning={suppressHydration}
-                  sx={{
+                  sx={(t) => ({
+                    ...textScale.meta,
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: 0.25,
+                    gap: 0.5,
                     py: 1,
-                    fontSize: 12,
-                    fontWeight: 500,
                     textDecoration: 'none',
-                    color: active ? 'primary.main' : 'text.disabled',
+                    // Idle = secondary, not disabled grey; active terracotta
+                    // uses the AA-safe shade for 12px text.
+                    color: active ? primaryText(t) : 'text.secondary',
                     transition: 'color 0.15s',
                     '&:hover': { color: 'text.primary' },
-                  }}
+                  })}
                 >
                   <DockIcon Icon={Icon} />
                   {label}

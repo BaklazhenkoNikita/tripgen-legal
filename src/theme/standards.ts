@@ -42,6 +42,13 @@ export const textScale = {
     lineHeight: 1.4,
     letterSpacing: '0em',
   },
+  /** Primary navigation items — desktop nav track, mobile menu rows (15px). */
+  nav: {
+    fontWeight: 500,
+    fontSize: '0.9375rem',
+    lineHeight: 1.2,
+    letterSpacing: '0em',
+  },
   meta: {
     fontWeight: 500,
     fontSize: '0.75rem',
