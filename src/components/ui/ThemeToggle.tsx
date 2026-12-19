@@ -70,12 +70,20 @@ export function ThemeTogglePopover() {
         aria-haspopup="dialog"
         aria-expanded={Boolean(anchor)}
         onClick={(e) => setAnchor(e.currentTarget)}
-        sx={{
+        sx={(t) => ({
           width: 36,
           height: 36,
+          border: '1px solid',
+          borderColor: 'divider',
+          bgcolor: 'background.paper',
           color: 'text.secondary',
-          '&:hover': { color: 'text.primary' },
-        }}
+          transition: 'color 150ms, border-color 150ms, background-color 150ms',
+          '&:hover': {
+            color: 'text.primary',
+            borderColor: alpha(t.palette.text.primary, 0.24),
+            bgcolor: 'background.elevated',
+          },
+        })}
       >
         <Icon size={16} aria-hidden />
       </IconButton>

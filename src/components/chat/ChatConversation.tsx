@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import { alpha } from '@mui/material/styles';
-import { ArrowDown, ArrowUp, Calendar, MapPin, Menu, Square, X, type LucideIcon } from 'lucide-react';
+import { ArrowDown, ArrowUp, Calendar, MapPin, Square, X, type LucideIcon } from 'lucide-react';
 import { useCity, useActiveTrip } from '@/contexts';
 import { useChatMessages } from '@/hooks/useChats';
 import { useSmartChat } from '@/hooks/useSmartChat';
@@ -354,18 +354,6 @@ export function ChatConversation({ chatId, embed = false, context: propContext }
           px: embed ? { xs: 2, sm: 2.5 } : { xs: 2, sm: 3 },
         }}
       >
-        {!embed && isMobile ? (
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, py: 1 }}>
-            <IconButton
-              aria-label="Open chat history"
-              onClick={openHistory}
-              sx={{ color: 'text.secondary', width: minTap, height: minTap }}
-            >
-              <Menu size={18} aria-hidden />
-            </IconButton>
-          </Box>
-        ) : null}
-
         <Box sx={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
           <Box
             ref={scrollRef}

@@ -24,6 +24,15 @@ import {
   Shuffle,
   ChevronDown,
   ChevronUp,
+  Landmark,
+  Utensils,
+  Trees,
+  Palette,
+  ShoppingBag,
+  Moon,
+  Coffee,
+  MapPin,
+  type LucideIcon,
 } from 'lucide-react';
 import type { GenerateParams } from '@/hooks/useTripGeneration';
 import { useDestinationsAutocomplete } from '@/hooks/useDestinationsAutocomplete';
@@ -33,19 +42,20 @@ import { destinations } from '@/data/destinations';
 import { loadCities, type CityEntry } from '@/lib/cities/cityIndex';
 import type { DestinationListItem } from '@/types';
 import { tgShadow } from '@/theme/shadows';
+import { fontDisplay } from '@/theme/standards';
 import { MODE_GUIDANCE } from '@/constants/planModes';
 
-const ACTIVITY_TYPES = [
-  { value: 'cultural', label: 'Cultural' },
-  { value: 'food', label: 'Food' },
-  { value: 'nature', label: 'Nature' },
-  { value: 'art', label: 'Art' },
-  { value: 'shopping', label: 'Shopping' },
-  { value: 'nightlife', label: 'Nightlife' },
-  { value: 'relaxation', label: 'Relaxation' },
-  { value: 'local_experiences', label: 'Local' },
+const ACTIVITY_TYPES: Array<{ value: string; label: string; icon: LucideIcon }> = [
+  { value: 'cultural', label: 'Cultural', icon: Landmark },
+  { value: 'food', label: 'Food', icon: Utensils },
+  { value: 'nature', label: 'Nature', icon: Trees },
+  { value: 'art', label: 'Art', icon: Palette },
+  { value: 'shopping', label: 'Shopping', icon: ShoppingBag },
+  { value: 'nightlife', label: 'Nightlife', icon: Moon },
+  { value: 'relaxation', label: 'Relaxation', icon: Coffee },
+  { value: 'local_experiences', label: 'Local', icon: MapPin },
 ];
-const INTERESTS_VISIBLE_BY_DEFAULT = 4;
+const INTERESTS_VISIBLE_BY_DEFAULT = 8;
 
 const BUDGET_OPTIONS = [
   { value: 'budget', label: 'Budget' },
@@ -148,11 +158,12 @@ const pillChipSx = (selected: boolean) => ({
   display: 'inline-flex',
   height: 36,
   alignItems: 'center',
+  gap: 0.75,
   borderRadius: 999,
-  px: 2,
+  px: 1.75,
   fontSize: '0.875rem',
   fontWeight: 500,
-  transition: 'all 0.2s ease',
+  transition: 'all 0.16s ease',
   ...(selected
     ? {
         bgcolor: 'primary.main',
@@ -165,7 +176,11 @@ const pillChipSx = (selected: boolean) => ({
         borderColor: 'divider',
         bgcolor: 'background.paper',
         color: 'text.secondary',
-        '&:hover': { color: 'text.primary' },
+        '&:hover': {
+          color: 'text.primary',
+          borderColor: (t: Theme) => alpha(t.palette.text.primary, 0.28),
+          bgcolor: 'background.elevated',
+        },
       }),
 });
 
@@ -413,14 +428,15 @@ export function TripInputForm({
         flexDirection: 'column',
         gap: 3,
         borderRadius: 3,
-        border: 'none',
+        border: '1px solid',
+        borderColor: 'divider',
         bgcolor: 'background.paper',
         boxShadow: (t) => tgShadow(t, 'cardHover'),
         p: { xs: 3, sm: 4 },
       }}
     >
       {showHeading ? (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box
               sx={{
@@ -429,28 +445,31 @@ export function TripInputForm({
                 justifyContent: 'center',
                 width: 40,
                 height: 40,
-                borderRadius: 999,
-                bgcolor: (t: Theme) => alpha(t.palette.primary.main, 0.12),
+                borderRadius: 2,
+                bgcolor: (t: Theme) => alpha(t.palette.primary.main, 0.10),
                 color: 'primary.main',
+                flexShrink: 0,
               }}
               aria-hidden
             >
-              <Sparkles size={20} />
+              <Sparkles size={19} />
             </Box>
             <Typography
               component="h1"
               sx={{
                 m: 0,
-                fontSize: { xs: 22, sm: 26 },
-                fontWeight: 600,
-                letterSpacing: '-0.01em',
+                fontFamily: fontDisplay,
+                fontSize: { xs: 28, sm: 34 },
+                fontWeight: 500,
+                lineHeight: 1.12,
+                letterSpacing: '-0.022em',
                 color: 'text.primary',
               }}
             >
               Build your next trip
             </Typography>
           </Box>
-          <Typography sx={{ fontSize: '0.875rem', color: 'text.secondary' }}>
+          <Typography sx={{ fontSize: '0.925rem', color: 'text.secondary' }}>
             Give the essentials — location, timing, and interests — and Periplo does the rest.
           </Typography>
         </Box>
@@ -579,6 +598,7 @@ export function TripInputForm({
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           {(showAllInterests ? ACTIVITY_TYPES : ACTIVITY_TYPES.slice(0, INTERESTS_VISIBLE_BY_DEFAULT)).map((t) => {
             const on = selectedTypes.includes(t.value);
+            const Icon = t.icon;
             return (
               <ButtonBase
                 key={t.value}
@@ -586,6 +606,7 @@ export function TripInputForm({
                 onClick={() => toggleIn(setSelectedTypes, t.value)}
                 sx={pillChipSx(on)}
               >
+                <Icon size={14} aria-hidden />
                 {t.label}
               </ButtonBase>
             );
@@ -876,6 +897,7 @@ export function TripInputForm({
         iconLeft={<Sparkles size={16} />}
         size="lg"
         fullWidth
+        style={{ borderRadius: 14 }}
       >
         {isLoading ? 'Generating' : 'Generate itinerary'}
       </Button>

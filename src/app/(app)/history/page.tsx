@@ -93,7 +93,7 @@ export default function HistoryPage() {
 
       {trips && trips.length > 0 ? (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 4, md: 5 } }}>
-          {grouped.map(({ key, label, rows }) => (
+          {grouped.map(({ key, label, rows }, groupIdx) => (
             <Box component="section" key={key} aria-labelledby={`trips-${key}`}>
               <Eyebrow tone="neutral" component="h2" sx={{ mb: 2 }}>
                 <span id={`trips-${key}`}>{label}</span>
@@ -110,6 +110,7 @@ export default function HistoryPage() {
                     onPrefetch={() => prefetchTripDetail(queryClient, trip.search_id)}
                   />
                 ))}
+                {groupIdx === 0 && trips.length < 4 ? <NewTripSlotCard /> : null}
               </Box>
             </Box>
           ))}
@@ -234,6 +235,61 @@ function TripCard({
             </Typography>
           ) : null}
         </Box>
+      </Box>
+    </Box>
+  );
+}
+
+function NewTripSlotCard() {
+  return (
+    <Box component="li" sx={{ minWidth: 0 }}>
+      <Box
+        component={Link}
+        href="/trip?new=1"
+        sx={(t) => ({
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 1.25,
+          height: '100%',
+          minHeight: 240,
+          p: 3,
+          borderRadius: radii.card,
+          border: '1.5px dashed',
+          borderColor: 'divider',
+          bgcolor: alpha(t.palette.background.paper, 0.5),
+          textDecoration: 'none',
+          color: 'text.secondary',
+          transition: 'border-color 180ms, background-color 180ms, color 180ms, transform 180ms',
+          '&:hover': {
+            borderColor: 'primary.main',
+            bgcolor: alpha(t.palette.primary.main, 0.04),
+            color: 'primary.main',
+            transform: 'translateY(-2px)',
+          },
+        })}
+      >
+        <Box
+          sx={(t) => ({
+            width: 44,
+            height: 44,
+            borderRadius: '50%',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            bgcolor: alpha(t.palette.primary.main, 0.1),
+            color: 'primary.main',
+          })}
+        >
+          <Plus size={20} aria-hidden />
+        </Box>
+        <Typography sx={{ ...textScale.label, color: 'inherit' }}>
+          Plan a new trip
+        </Typography>
+        <Typography sx={{ ...textScale.meta, fontWeight: 400, color: 'text.secondary', textAlign: 'center' }}>
+          Pick a city, dates, and vibe
+        </Typography>
       </Box>
     </Box>
   );

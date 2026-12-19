@@ -10,7 +10,7 @@ import { ToastBridge } from '@/components/ui/ToastBridge';
 import { ChatDock } from '@/components/chat/dock/ChatDock';
 import { AppContextsRoot } from '@/contexts';
 import { ClerkAppearanceProvider } from '@/components/providers/ClerkAppearanceProvider';
-import { plusJakartaSans } from '@/theme/fonts';
+import { newsreader, plusJakartaSans } from '@/theme/fonts';
 import { organizationJsonLd, websiteJsonLd, stringifyJsonLd } from '@/lib/seo/jsonld';
 import './globals.css';
 
@@ -24,8 +24,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F7F7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A0807' },
+    { media: '(prefers-color-scheme: light)', color: '#FAF7F2' },
+    { media: '(prefers-color-scheme: dark)', color: '#12100E' },
   ],
   colorScheme: 'light dark',
 };
@@ -101,7 +101,7 @@ export default function RootLayout({
   const siteLd = stringifyJsonLd(websiteJsonLd());
 
   return (
-    <html lang="en" className={plusJakartaSans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${plusJakartaSans.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <InitColorSchemeScript
           attribute="data-tg-color-scheme"

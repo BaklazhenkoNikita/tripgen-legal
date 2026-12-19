@@ -8,7 +8,7 @@
  * Shortlist types — user's saved/bookmarked items.
  */
 
-export type EntityType = 'activity' | 'live_event' | 'restaurant';
+export type EntityType = 'activity' | 'exploration' | 'live_event' | 'restaurant';
 
 export interface ShortlistItem {
   _id: string;

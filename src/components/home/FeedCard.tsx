@@ -15,7 +15,7 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import { tgShadow } from '@/theme/shadows';
-import { photoTextShadow, radii, textScale } from '@/theme/standards';
+import { radii, textScale } from '@/theme/standards';
 
 interface Props {
   item: FeedItem;
@@ -38,6 +38,7 @@ const ENTITY_ICONS: Record<string, LucideIcon> = {
 
 function mapEntityType(t: FeedItem['entity_type']): EntityType | null {
   if (t === 'activity') return 'activity';
+  if (t === 'exploration') return 'exploration';
   if (t === 'restaurant') return 'restaurant';
   if (t === 'live_event') return 'live_event';
   return null;
@@ -96,23 +97,30 @@ export const FeedCard = forwardRef<HTMLDivElement, Props>(function FeedCard(
       onMouseLeave={() => onHover?.(null)}
       sx={{
         position: 'relative',
-        display: 'block',
+        display: 'flex',
+        flexDirection: 'column',
         width: variant === 'grid' ? '100%' : 288,
         flexShrink: variant === 'grid' ? 1 : 0,
         cursor: 'pointer',
         overflow: 'hidden',
         borderRadius: radii.card,
+        border: '1px solid',
+        borderColor: isActive ? 'primary.main' : 'divider',
+        bgcolor: 'background.paper',
         textAlign: 'left',
         boxShadow: (t) =>
           isActive
-            ? `0 0 0 2px ${t.palette.primary.main}, 0 6px 20px ${alpha(t.palette.primary.main, t.palette.mode === 'dark' ? 0.32 : 0.16)}`
+            ? `0 0 0 1px ${t.palette.primary.main}, ${tgShadow(t, 'cardHover')}`
             : tgShadow(t, 'card'),
-        transform: isActive ? 'scale(1.01)' : 'none',
-        transition: 'transform 200ms, box-shadow 200ms',
+        transform: isActive ? 'translateY(-2px)' : 'none',
+        transition: 'transform 200ms, box-shadow 200ms, border-color 200ms',
         '&:hover': {
-          boxShadow: (t) =>
-            `0 6px 20px ${alpha(t.palette.primary.main, t.palette.mode === 'dark' ? 0.32 : 0.16)}`,
-          transform: isActive ? 'scale(1.01)' : 'translateY(-1px)',
+          borderColor: (t) => alpha(t.palette.text.primary, 0.22),
+          boxShadow: (t) => tgShadow(t, 'cardHover'),
+          transform: 'translateY(-2px)',
+        },
+        '&:hover .feed-card-title': {
+          color: 'primary.main',
         },
         '&:focus-visible': {
           outline: '2px solid',
@@ -121,108 +129,110 @@ export const FeedCard = forwardRef<HTMLDivElement, Props>(function FeedCard(
         },
       }}
     >
-      <Photo
-        src={imageUrl}
-        alt={title}
-        aspect="3/2"
-        zoomOnHover
-        gradient
-        fallbackIcon={ENTITY_ICONS[item.entity_type ?? '']}
-        sizes={variant === 'grid' ? '(max-width: 600px) 100vw, 320px' : '288px'}
-      />
+      <Box sx={{ position: 'relative', width: '100%' }}>
+        <Photo
+          src={imageUrl}
+          alt={title}
+          aspect="3/2"
+          zoomOnHover
+          fallbackIcon={ENTITY_ICONS[item.entity_type ?? '']}
+          sizes={variant === 'grid' ? '(max-width: 600px) 100vw, 320px' : '288px'}
+        />
+        <Box
+          sx={{
+            pointerEvents: 'none',
+            position: 'absolute',
+            insetInline: 12,
+            top: 12,
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: 1,
+          }}
+        >
+          {tone && showTypeBadge ? (
+            <Box
+              component="span"
+              sx={{
+                pointerEvents: 'auto',
+                display: 'inline-flex',
+                bgcolor: (t) => alpha(t.palette.background.paper, 0.94),
+                borderRadius: 999,
+                backdropFilter: 'blur(8px)',
+              }}
+            >
+              <Badge tone={tone} size="sm">
+                {entityLabel(item.entity_type)}
+              </Badge>
+            </Box>
+          ) : (
+            <Box component="span" />
+          )}
+          {shortlistEntity ? (
+            <Tooltip content={isSaved ? 'Remove from saved' : 'Save'}>
+              <IconButton
+                aria-pressed={isSaved}
+                aria-label={isSaved ? 'Remove from saved' : 'Save'}
+                onClick={toggleShortlist}
+                size="small"
+                sx={{
+                  pointerEvents: 'auto',
+                  height: 36,
+                  width: 36,
+                  // 44px hit area around the 36px visual.
+                  '&::after': { content: '""', position: 'absolute', inset: -4 },
+                  borderRadius: '50%',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  bgcolor: (t) => alpha(t.palette.background.paper, 0.92),
+                  backdropFilter: 'blur(8px)',
+                  boxShadow: (t) => tgShadow(t, 'card'),
+                  color: isSaved ? 'primary.main' : 'text.secondary',
+                  '&:hover': {
+                    bgcolor: 'background.paper',
+                    color: 'primary.main',
+                  },
+                }}
+              >
+                <Heart
+                  size={16}
+                  aria-hidden
+                  fill={isSaved ? 'currentColor' : 'none'}
+                />
+              </IconButton>
+            </Tooltip>
+          ) : null}
+        </Box>
+      </Box>
+
+      {/* Editorial below-photo metadata — guarantees WCAG AAA contrast regardless
+          of photo brightness or loading state, matching /community cards. */}
       <Box
         sx={{
-          pointerEvents: 'none',
-          position: 'absolute',
-          insetInline: 12,
-          top: 12,
+          px: 2,
+          py: 1.5,
           display: 'flex',
           alignItems: 'flex-start',
           justifyContent: 'space-between',
-          gap: 1,
-        }}
-      >
-        {tone && showTypeBadge ? (
-          <Box
-            component="span"
-            sx={{
-              pointerEvents: 'auto',
-              display: 'inline-flex',
-              bgcolor: (t) => alpha(t.palette.background.paper, 0.95),
-              borderRadius: 999,
-              backdropFilter: 'blur(6px)',
-            }}
-          >
-            <Badge tone={tone} size="sm">
-              {entityLabel(item.entity_type)}
-            </Badge>
-          </Box>
-        ) : (
-          <Box component="span" />
-        )}
-        {shortlistEntity ? (
-          <Tooltip content={isSaved ? 'Remove from saved' : 'Save'}>
-            <IconButton
-              aria-pressed={isSaved}
-              aria-label={isSaved ? 'Remove from saved' : 'Save'}
-              onClick={toggleShortlist}
-              size="small"
-              sx={{
-                pointerEvents: 'auto',
-                height: 36,
-                width: 36,
-                // 44px hit area around the 36px visual.
-                '&::after': { content: '""', position: 'absolute', inset: -4 },
-                borderRadius: '50%',
-                border: '1px solid',
-                borderColor: 'divider',
-                bgcolor: (t) => alpha(t.palette.background.paper, 0.95),
-                backdropFilter: 'blur(6px)',
-                boxShadow: (t) => tgShadow(t, 'card'),
-                color: isSaved ? 'primary.main' : 'text.secondary',
-                '&:hover': {
-                  bgcolor: 'background.paper',
-                  color: 'primary.main',
-                },
-              }}
-            >
-              <Heart
-                size={16}
-                aria-hidden
-                fill={isSaved ? 'currentColor' : 'none'}
-              />
-            </IconButton>
-          </Tooltip>
-        ) : null}
-      </Box>
-
-      <Box
-        sx={{
-          pointerEvents: 'none',
-          position: 'absolute',
-          insetInline: 0,
-          bottom: 0,
-          px: 2,
-          py: 1.5,
-          color: 'common.white',
-          display: 'flex',
-          alignItems: 'flex-end',
-          gap: 1,
+          gap: 1.25,
+          flex: 1,
         }}
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography
             component="h4"
+            className="feed-card-title"
             sx={{
-              fontSize: '1rem',
+              fontSize: '0.975rem',
               fontWeight: 600,
-              lineHeight: 1.3,
-              color: 'common.white',
+              lineHeight: 1.32,
+              color: 'text.primary',
               display: '-webkit-box',
               WebkitLineClamp: 1,
               WebkitBoxOrient: 'vertical',
               overflow: 'hidden',
-              textShadow: photoTextShadow,
+              transition: 'color 150ms',
+              m: 0,
             }}
           >
             {title}
@@ -231,13 +241,14 @@ export const FeedCard = forwardRef<HTMLDivElement, Props>(function FeedCard(
             <Typography
               sx={{
                 ...textScale.meta,
-                mt: 0.25,
-                color: (t) => alpha(t.palette.common.white, 0.88),
+                fontWeight: 400,
+                mt: 0.375,
+                color: 'text.secondary',
+                fontVariantNumeric: 'tabular-nums',
                 display: '-webkit-box',
                 WebkitLineClamp: 1,
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
-                textShadow: photoTextShadow,
               }}
             >
               {overlaySubtitle}
@@ -251,11 +262,12 @@ export const FeedCard = forwardRef<HTMLDivElement, Props>(function FeedCard(
               flexShrink: 0,
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 0.25,
+              gap: 0.375,
+              mt: 0.15,
               fontSize: 12,
               fontWeight: 600,
-              color: 'common.white',
-              textShadow: photoTextShadow,
+              fontVariantNumeric: 'tabular-nums',
+              color: 'text.primary',
             }}
           >
             <Box sx={{ color: 'warning.main', display: 'inline-flex' }}>

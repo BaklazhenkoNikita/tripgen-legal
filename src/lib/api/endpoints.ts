@@ -73,6 +73,7 @@ export const endpoints = {
 
   // --- Explore / feeds (v4) ---
   homeFeed: (city: string) => `${API_BASE_URL}/api/v4/home/${encodeURIComponent(city)}`,
+  browseFeed: (city: string) => `${API_BASE_URL}/api/v4/browse/${encodeURIComponent(city)}`,
   exploreFeed: (city: string) => `${API_BASE_URL}/api/v4/explore/${encodeURIComponent(city)}`,
   activitiesFeed: (city: string) =>
     `${API_BASE_URL}/api/v4/activities/${encodeURIComponent(city)}`,

@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
-import { useCity } from '@/contexts';
+import { useActiveTrip, useCity } from '@/contexts';
 import { useRecentDestinations } from '@/hooks/useRecentDestinations';
 import { CityPickerPopover } from '@/components/destinations/CityPickerPopover';
 import { NavSearch } from '@/components/layout/NavSearch';
@@ -20,10 +20,16 @@ import { useChatLayout } from './ChatLayoutContext';
  */
 export function ChatContextBar() {
   const { city, setCity } = useCity();
+  const { activeTripSummary } = useActiveTrip();
   const { add: recordRecent } = useRecentDestinations();
   const { isMobile, openHistory } = useChatLayout();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const activeTripCity =
+    activeTripSummary?.destinationDisplay || activeTripSummary?.destination || null;
+  const displayCity = activeTripCity ?? city ?? 'Pick a city';
+  const contextLabel = activeTripCity ? 'Trip context' : 'Exploring';
 
   const close = () => setOpen(false);
 
@@ -70,7 +76,7 @@ export function ChatContextBar() {
           color: 'text.disabled',
         }}
       >
-        Exploring
+        {contextLabel}
       </Typography>
 
       <Box
@@ -106,7 +112,7 @@ export function ChatContextBar() {
           aria-hidden
           style={{ color: 'var(--tg-palette-primary-main)' }}
         />
-        <span>{city ?? 'Pick a city'}</span>
+        <span>{displayCity}</span>
         <ChevronDown
           size={12}
           aria-hidden

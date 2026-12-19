@@ -1,32 +1,40 @@
 import type { SxProps, Theme } from '@mui/material/styles';
 
+export const fontBody =
+  'var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+export const fontDisplay =
+  'var(--font-display), Georgia, "Times New Roman", serif';
+
 export const appleFontStack =
   "'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif";
 
 export const textScale = {
   hero: {
-    fontWeight: 700,
-    fontSize: 'clamp(2.75rem, 4vw, 3.9rem)',
-    lineHeight: 1.1,
-    letterSpacing: '-0.015em',
+    fontFamily: fontDisplay,
+    fontWeight: 500,
+    fontSize: 'clamp(2.85rem, 4.4vw, 4.25rem)',
+    lineHeight: 1.05,
+    letterSpacing: '-0.028em',
   },
   headline: {
-    fontWeight: 600,
-    fontSize: 'clamp(1.85rem, 2.5vw, 2.4rem)',
-    lineHeight: 1.18,
-    letterSpacing: '-0.01em',
+    fontFamily: fontDisplay,
+    fontWeight: 500,
+    fontSize: 'clamp(1.95rem, 2.7vw, 2.6rem)',
+    lineHeight: 1.14,
+    letterSpacing: '-0.022em',
   },
   body: {
     fontWeight: 400,
-    fontSize: 'clamp(1rem, 0.6vw + 0.85rem, 1.15rem)',
-    lineHeight: 1.6,
+    fontSize: 'clamp(0.98rem, 0.45vw + 0.85rem, 1.08rem)',
+    lineHeight: 1.62,
     letterSpacing: '0em',
   },
   support: {
     fontWeight: 400,
-    fontSize: 'clamp(0.9rem, 0.4vw + 0.65rem, 0.98rem)',
-    lineHeight: 1.5,
-    letterSpacing: '0.01em',
+    fontSize: 'clamp(0.875rem, 0.35vw + 0.72rem, 0.95rem)',
+    lineHeight: 1.52,
+    letterSpacing: '0.005em',
   },
   // Small UI steps — tokens for the sizes components were hand-setting as
   // raw numbers (18/14/12px). Use these instead of numeric fontSize in sx.

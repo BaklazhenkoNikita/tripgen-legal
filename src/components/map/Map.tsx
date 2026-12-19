@@ -146,6 +146,10 @@ export default function MapComponent({
     mapRef.current = map;
     setMapInstance(map);
 
+    map.on('load', () => {
+      requestAnimationFrame(() => map.resize());
+    });
+
     // Container resize → tell GL canvas to re-measure. Replaces Leaflet's
     // invalidateSize().
     const ro = new ResizeObserver(() => {

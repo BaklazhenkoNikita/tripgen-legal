@@ -1,7 +1,7 @@
 'use client';
 
 import { alpha, extendTheme } from '@mui/material/styles';
-import { textScale } from './standards';
+import { fontBody, textScale } from './standards';
 import { tgShadow } from './shadows';
 import {
   CATEGORY_COLORS,
@@ -9,139 +9,121 @@ import {
 } from '@/lib/map/categoryColors';
 import { ROUTE_COLORS, ROUTE_COLORS_DARK } from '@/lib/map/routeColors';
 
-const fontBody = 'var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+// Light palette — Option A: Warm Linen & Clay.
+// Replaces cold neutral greys (#F7F7F7 / #E0E0E0) and legacy teal (#00A699)
+// with warm travertine/alabaster surfaces, espresso ink, WCAG-AA terracotta,
+// and Mediterranean pine secondary so Light Mode shares Dark Mode's warmth.
+const lightPrimary = '#B8502C';
+const lightPrimaryDark = '#923D1F';
+const lightPrimaryLight = '#D67653';
+const lightSecondary = '#2B5E52';
+const lightSecondaryDark = '#1F473E';
+const lightSecondaryLight = '#478274';
+const lightInk = '#1B1714';
+const lightMuted = '#665D55';
+const lightTertiary = '#544C45';
+const lightSurface = '#FFFFFF';
+const lightBackground = '#FAF7F2';
+const lightElevated = '#F2ECE3';
+const lightDivider = 'rgba(27, 23, 20, 0.10)';
+const lightHighlight = '#C9821E';
 
-// Light palette — Periplo terracotta brand.
-const hoodwisePrimary = '#C4603A';
-const hoodwisePrimaryDark = '#9A4A2D';
-const hoodwisePrimaryLight = '#D88564';
-const hoodwiseSecondary = '#00A699';
-const hoodwiseSecondaryDark = '#007866';
-const hoodwiseSecondaryLight = '#2ACEBA';
-const hoodwiseCharcoal = '#222222';
-const hoodwiseMuted = '#717171';
-const hoodwiseSurface = '#FFFFFF';
-const hoodwiseBackground = '#F7F7F7';
-const hoodwiseDivider = '#E0E0E0';
-const hoodwiseHighlight = '#FF9500';
+// Light semantic colors — balanced for warm alabaster/white surfaces.
+const lightSuccess = '#1F7A4D';
+const lightSuccessDark = '#165E3B';
+const lightSuccessLight = '#4AA878';
+const lightWarning = '#C9821E';
+const lightWarningDark = '#9A5F0F';
+const lightWarningLight = '#E9B15E';
+const lightError = '#C5362C';
+const lightErrorDark = '#9C271F';
+const lightErrorLight = '#E46A61';
 
-// Light semantic colors — chosen to read on hoodwiseBackground / hoodwiseSurface.
-const lightSuccess = '#16A34A';
-const lightSuccessDark = '#15803D';
-const lightSuccessLight = '#4ADE80';
-const lightWarning = '#F59E0B';
-const lightWarningDark = '#B15300';
-const lightWarningLight = '#FCD34D';
-const lightError = '#DC2626';
-const lightErrorDark = '#B91C1C';
-const lightErrorLight = '#F87171';
+// Dark palette — Deep Espresso & Sunlit Clay, harmonized with mobile.
+const darkPrimary = '#DC7850';
+const darkPrimaryDark = '#B8502C';
+const darkPrimaryLight = '#EAA080';
+const darkSecondary = '#5AA897';
+const darkSecondaryDark = '#2B5E52';
+const darkSecondaryLight = '#80C5B6';
+const darkText = '#F2E8DE';
+const darkMuted = '#A89C90';
+const darkTertiary = '#C7BBB0';
+const darkBackground = '#12100E';
+const darkSurface = '#1C1916';
+const darkElevated = '#26221E';
+const darkDivider = 'rgba(242, 232, 222, 0.11)';
+const darkHighlight = '#E8A849';
 
-// Dark palette — aligned with the mobile app theme
-// (trip_gen_mobile/mobile/src/config/theme.ts) so brand reads consistently
-// across web and native. Warm cream text + burnt-terracotta primary, with
-// borders/dividers expressed as cream-channel RGBA so a single divider
-// composes nicely on whichever surface it lands.
-const darkPrimary = '#D4724A';
-const darkPrimaryDark = '#C4603A';
-const darkPrimaryLight = '#E0A080';
-const darkSecondary = '#2ACEBA';
-const darkSecondaryDark = '#00A699';
-const darkSecondaryLight = '#5DE5D4';
-const darkText = '#EDE0D4';
-const darkMuted = '#B0A090';
-// Tertiary text — between secondary and primary. Used for card meta (dates,
-// duration, country) where text.secondary felt too dim on long rows.
-const darkTertiary = '#C4B8AD';
-// Three-step elevation. Page floor (default) → card surface (paper) →
-// elevated (nested cards, expanded sections, modals).
-const darkBackground = '#131210';
-const darkSurface = '#1E1A17';
-const darkElevated = '#3A3530';
-// Cream-tinted RGBA divider — composes against whichever surface; warmer
-// than a solid hex grey. Matches mobile's `border` / `divider` tokens.
-const darkDivider = 'rgba(237, 224, 212, 0.12)';
-const darkHighlight = '#FFB44C';
-
-// Dark semantic colors — brightened so they stay legible on darkBackground.
-const darkSuccess = '#4ADE80';
-const darkSuccessDark = '#16A34A';
-const darkSuccessLight = '#86EFAC';
-const darkWarning = '#FFB44C';
-const darkWarningDark = '#F59E0B';
-const darkWarningLight = '#FCD34D';
+// Dark semantic colors — brightened for legibility on dark espresso surfaces.
+const darkSuccess = '#55C28B';
+const darkSuccessDark = '#2A8F5E';
+const darkSuccessLight = '#8EE0B6';
+const darkWarning = '#E8A849';
+const darkWarningDark = '#C9821E';
+const darkWarningLight = '#F5C97E';
 const darkError = '#EF6B6B';
-const darkErrorDark = '#DC2626';
+const darkErrorDark = '#C5362C';
 const darkErrorLight = '#FCA5A5';
 
 export const theme = extendTheme({
   cssVarPrefix: 'tg',
-  // Match the attribute set by <InitColorSchemeScript attribute="data-tg-color-scheme">
-  // so MUI emits `[data-tg-color-scheme="dark"]` selectors instead of
-  // `@media (prefers-color-scheme: dark)`. Without this the ThemeToggle's
-  // setMode() call is a no-op and dark mode only ever follows OS preference.
   colorSchemeSelector: 'data-tg-color-scheme',
   colorSchemes: {
     light: {
       palette: {
         mode: 'light',
         primary: {
-          main: hoodwisePrimary,
-          light: hoodwisePrimaryLight,
-          dark: hoodwisePrimaryDark,
-          contrastText: hoodwiseSurface,
+          main: lightPrimary,
+          light: lightPrimaryLight,
+          dark: lightPrimaryDark,
+          contrastText: lightSurface,
         },
         secondary: {
-          main: hoodwiseSecondary,
-          light: hoodwiseSecondaryLight,
-          dark: hoodwiseSecondaryDark,
-          contrastText: hoodwiseSurface,
+          main: lightSecondary,
+          light: lightSecondaryLight,
+          dark: lightSecondaryDark,
+          contrastText: lightSurface,
         },
         success: {
           main: lightSuccess,
           light: lightSuccessLight,
           dark: lightSuccessDark,
-          contrastText: hoodwiseSurface,
+          contrastText: lightSurface,
         },
         warning: {
           main: lightWarning,
           light: lightWarningLight,
           dark: lightWarningDark,
-          contrastText: hoodwiseSurface,
+          contrastText: lightSurface,
         },
         error: {
           main: lightError,
           light: lightErrorLight,
           dark: lightErrorDark,
-          contrastText: hoodwiseSurface,
+          contrastText: lightSurface,
         },
-        // Deliberately the orange brand highlight, not a semantic blue:
-        // `info` is used as an "attention/highlight" accent (weather badges,
-        // action chips), never for informational alerts. If a true info-blue
-        // is ever needed, add a new slot instead of repurposing this one.
         info: {
-          main: hoodwiseHighlight,
-          contrastText: hoodwiseSurface,
+          main: lightHighlight,
+          contrastText: lightSurface,
         },
         background: {
-          default: hoodwiseBackground,
-          paper: hoodwiseSurface,
-          // In light mode the third tier maps back to plain paper — the
-          // surface contrast naturally separates without an extra step.
-          elevated: hoodwiseSurface,
+          default: lightBackground,
+          paper: lightSurface,
+          elevated: lightElevated,
         },
         text: {
-          primary: hoodwiseCharcoal,
-          secondary: hoodwiseMuted,
-          // In light mode tertiary just inherits secondary; the dark palette
-          // gets a brighter dedicated value where the gap actually matters.
-          tertiary: hoodwiseMuted,
+          primary: lightInk,
+          secondary: lightMuted,
+          tertiary: lightTertiary,
+          disabled: alpha(lightInk, 0.42),
         },
-        divider: hoodwiseDivider,
+        divider: lightDivider,
         action: {
-          hover: alpha(hoodwiseCharcoal, 0.08),
-          selected: alpha(hoodwisePrimary, 0.18),
-          focus: alpha(hoodwisePrimary, 0.24),
-          active: hoodwisePrimaryDark,
+          hover: alpha(lightInk, 0.05),
+          selected: alpha(lightPrimary, 0.12),
+          focus: alpha(lightPrimary, 0.2),
+          active: lightPrimaryDark,
         },
         category: {
           exploration: CATEGORY_COLORS.exploration,
@@ -150,8 +132,6 @@ export const theme = extendTheme({
           restaurant: CATEGORY_COLORS.restaurant,
           viator: CATEGORY_COLORS.viator,
         },
-        // Transit blue for routes / travel-time / directions — its own
-        // information channel, distinct from primary/secondary/highlight.
         route: {
           main: ROUTE_COLORS.main,
           muted: ROUTE_COLORS.muted,
@@ -165,13 +145,13 @@ export const theme = extendTheme({
           main: darkPrimary,
           light: darkPrimaryLight,
           dark: darkPrimaryDark,
-          contrastText: hoodwiseSurface,
+          contrastText: lightSurface,
         },
         secondary: {
           main: darkSecondary,
           light: darkSecondaryLight,
           dark: darkSecondaryDark,
-          contrastText: hoodwiseSurface,
+          contrastText: darkBackground,
         },
         success: {
           main: darkSuccess,
@@ -189,7 +169,7 @@ export const theme = extendTheme({
           main: darkError,
           light: darkErrorLight,
           dark: darkErrorDark,
-          contrastText: hoodwiseSurface,
+          contrastText: lightSurface,
         },
         info: {
           main: darkHighlight,
@@ -198,28 +178,19 @@ export const theme = extendTheme({
         background: {
           default: darkBackground,
           paper: darkSurface,
-          // `elevated` is a third tier above `paper`. Use for nested cards,
-          // expanded panel content, or modals/sheets that need to sit on top
-          // of an already-paper surface. Reach via `theme.palette.background.elevated`.
           elevated: darkElevated,
         },
         text: {
           primary: darkText,
           secondary: darkMuted,
-          // Tertiary — brighter than secondary but dimmer than primary. Used
-          // for card meta (dates, duration, country, "5 DAYS"). MUI doesn't
-          // include this slot by default; the augmentation at the bottom of
-          // this file lets `color: 'text.tertiary'` resolve in sx.
           tertiary: darkTertiary,
-          // MUI defaults to rgba(255,255,255,0.5) which clashes with the warm
-          // cream darkText. Use the same warm tone at a faded alpha for hierarchy.
           disabled: alpha(darkText, 0.42),
         },
         divider: darkDivider,
         action: {
-          hover: alpha(darkText, 0.08),
-          selected: alpha(darkPrimary, 0.22),
-          focus: alpha(darkPrimary, 0.28),
+          hover: alpha(darkText, 0.06),
+          selected: alpha(darkPrimary, 0.18),
+          focus: alpha(darkPrimary, 0.24),
           active: darkPrimaryLight,
         },
         category: {
@@ -238,19 +209,18 @@ export const theme = extendTheme({
   },
   typography: {
     fontFamily: fontBody,
-    h1: { ...textScale.hero, fontWeight: 700 },
-    h2: { ...textScale.headline, fontWeight: 700 },
+    h1: { ...textScale.hero },
+    h2: { ...textScale.headline },
     h3: {
       ...textScale.headline,
-      fontWeight: 600,
-      fontSize: 'clamp(1.35rem, 1.8vw, 1.75rem)',
-      lineHeight: 1.25,
+      fontSize: 'clamp(1.4rem, 1.9vw, 1.85rem)',
+      lineHeight: 1.22,
     },
     h4: {
-      ...textScale.headline,
       fontWeight: 600,
-      fontSize: 'clamp(1.1rem, 1.5vw, 1.35rem)',
+      fontSize: 'clamp(1.1rem, 1.4vw, 1.3rem)',
       lineHeight: 1.3,
+      letterSpacing: '-0.01em',
     },
     h5: { ...textScale.body, fontWeight: 600 },
     h6: textScale.body,
@@ -363,31 +333,49 @@ export const theme = extendTheme({
         }),
       },
     },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: ({ theme: t }) => ({
+          borderRadius: 12,
+          backgroundColor: t.palette.background.paper,
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: t.palette.divider,
+            transition: 'border-color 150ms ease',
+          },
+          '&:hover .MuiOutlinedInput-notchedOutline': {
+            borderColor: alpha(t.palette.text.primary, 0.28),
+          },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            borderColor: t.palette.primary.main,
+            borderWidth: 1.5,
+          },
+        }),
+      },
+    },
     MuiAppBar: {
       defaultProps: { color: 'default' },
       styleOverrides: {
-        // Dark surfaces at 0.85 alpha look opaque/muddy; lighter chrome lets
-        // the page texture (image hero, gradient) show through the blur.
+        // Crisp warm translucent glass with hairline border (no muddy 32px drop fog).
         root: ({ theme: t }) => ({
           backgroundColor: alpha(
-            t.palette.background.paper,
-            t.palette.mode === 'dark' ? 0.72 : 0.85,
+            t.palette.background.default,
+            t.palette.mode === 'dark' ? 0.82 : 0.88,
           ),
           color: t.palette.text.primary,
           boxShadow: tgShadow(t, 'appBar'),
-          backdropFilter: 'blur(18px)',
+          backdropFilter: 'blur(18px) saturate(140%)',
         }),
         colorPrimary: ({ theme: t }) => ({
           backgroundColor: alpha(
-            t.palette.background.paper,
-            t.palette.mode === 'dark' ? 0.72 : 0.85,
+            t.palette.background.default,
+            t.palette.mode === 'dark' ? 0.82 : 0.88,
           ),
           color: t.palette.text.primary,
         }),
         colorDefault: ({ theme: t }) => ({
           backgroundColor: alpha(
-            t.palette.background.paper,
-            t.palette.mode === 'dark' ? 0.72 : 0.85,
+            t.palette.background.default,
+            t.palette.mode === 'dark' ? 0.82 : 0.88,
           ),
           color: t.palette.text.primary,
         }),

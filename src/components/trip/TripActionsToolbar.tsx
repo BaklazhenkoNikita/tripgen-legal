@@ -50,12 +50,12 @@ export function TripActionsToolbar({
 
   return (
     <>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexShrink: 0, flexWrap: 'wrap' }}>
         <Tooltip content="Reorder stops across all days to cut travel time · 1 credit">
           <Button
             variant="outline"
-            size="md"
-            iconLeft={<Sparkles size={16} />}
+            size="sm"
+            iconLeft={<Sparkles size={14} />}
             onClick={() => setConfirmOpen(true)}
             disabled={disabled || running}
           >
@@ -64,8 +64,8 @@ export function TripActionsToolbar({
         </Tooltip>
         <Button
           variant="outline"
-          size="md"
-          iconLeft={<MessageSquare size={16} />}
+          size="sm"
+          iconLeft={<MessageSquare size={14} />}
           onClick={onOpenChat}
           title="Chat with AI about this trip"
         >
@@ -73,8 +73,8 @@ export function TripActionsToolbar({
         </Button>
         <Button
           variant="outline"
-          size="md"
-          iconLeft={<Share2 size={16} />}
+          size="sm"
+          iconLeft={<Share2 size={14} />}
           onClick={onOpenShare}
           title="Share with collaborators"
         >

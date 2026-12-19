@@ -1,7 +1,7 @@
 const heroSurfaceBackgroundCss = `
-    linear-gradient(180deg, rgba(var(--tg-palette-background-paperChannel) / 0.94) 0%, var(--tg-palette-background-default) 35%, var(--tg-palette-background-default) 100%),
-    radial-gradient(circle at 10% 10%, rgba(var(--tg-palette-primary-mainChannel) / 0.16) 0%, transparent 50%),
-    radial-gradient(circle at 90% 15%, rgba(var(--tg-palette-secondary-mainChannel) / 0.12) 0%, transparent 45%)
+    radial-gradient(62% 58% at 12% 8%, rgba(var(--tg-palette-primary-mainChannel) / 0.10) 0%, transparent 62%),
+    radial-gradient(50% 52% at 88% 12%, rgba(var(--tg-palette-secondary-mainChannel) / 0.07) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(var(--tg-palette-background-paperChannel) / 0.65) 0%, var(--tg-palette-background-default) 55%, var(--tg-palette-background-default) 100%)
   `;
 
 export const heroSurfaceBackground = heroSurfaceBackgroundCss;

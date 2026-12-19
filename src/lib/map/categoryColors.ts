@@ -7,19 +7,19 @@
  */
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  exploration: '#7B6BA0',
-  activity: '#5B7B5E',
-  live_event: '#C07850',
-  restaurant: '#D4943A',
-  viator: '#5A9EB0',
+  exploration: '#6E5E96',
+  activity: '#2B5E52',
+  live_event: '#B8502C',
+  restaurant: '#C9821E',
+  viator: '#3E7A8C',
 };
 
 export const CATEGORY_COLORS_DARK: Record<string, string> = {
-  exploration: '#a99fcd',
-  activity: '#84a888',
-  live_event: '#e09a72',
-  restaurant: '#ecb461',
-  viator: '#88c5d6',
+  exploration: '#ADA3D1',
+  activity: '#5AA897',
+  live_event: '#DC7850',
+  restaurant: '#E8A849',
+  viator: '#7BBBD0',
 };
 
 export const DEFAULT_PIN_COLOR = '#6B7280';

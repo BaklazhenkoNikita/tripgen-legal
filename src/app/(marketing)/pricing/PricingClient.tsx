@@ -276,14 +276,16 @@ function PlanColumn({
   return (
     <Box
       component="section"
-      sx={{
+      sx={(t) => ({
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
         borderRadius: radii.cardLarge,
-        border: '1px solid',
+        border: isAnnual ? '1.5px solid' : '1px solid',
         borderColor: isAnnual ? 'primary.main' : 'divider',
-        bgcolor: 'background.paper',
+        bgcolor: isAnnual
+          ? alpha(t.palette.primary.main, t.palette.mode === 'dark' ? 0.08 : 0.04)
+          : 'background.paper',
         p: { xs: 3, sm: 3.5 },
         boxShadow: isAnnual ? 'var(--tg-shadow-card-hover)' : 'var(--tg-shadow-card)',
         transition: 'all 0.2s',
@@ -291,7 +293,7 @@ function PlanColumn({
           transform: 'translateY(-2px)',
           boxShadow: 'var(--tg-shadow-card-hover)',
         },
-      }}
+      })}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
         <Typography component="h2" sx={{ ...textScale.label, color: 'text.primary' }}>
@@ -316,7 +318,16 @@ function PlanColumn({
         ) : null}
       </Box>
       <Box sx={{ mt: 1.5, display: 'flex', alignItems: 'baseline', gap: 0.75 }}>
-        <Typography sx={{ fontSize: '2.25rem', fontWeight: 700, lineHeight: 1.1, color: 'text.primary' }}>
+        <Typography
+          sx={{
+            fontSize: '2.35rem',
+            fontWeight: 700,
+            lineHeight: 1.1,
+            letterSpacing: '-0.02em',
+            fontVariantNumeric: 'tabular-nums',
+            color: 'text.primary',
+          }}
+        >
           {plan.priceLabel}
         </Typography>
         <Typography sx={{ ...textScale.meta, fontWeight: 400, color: 'text.secondary' }}>

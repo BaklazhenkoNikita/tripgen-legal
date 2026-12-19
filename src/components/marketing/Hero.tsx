@@ -47,11 +47,14 @@ export function Hero() {
             <Box
               component="span"
               sx={{
+                fontStyle: 'italic',
+                fontWeight: 500,
                 backgroundImage:
                   'linear-gradient(120deg, var(--tg-palette-primary-main) 0%, var(--tg-palette-primary-dark) 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
+                pr: 0.5,
               }}
             >
               day by day.

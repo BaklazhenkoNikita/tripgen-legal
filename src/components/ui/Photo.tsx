@@ -52,17 +52,23 @@ export function Photo({
   return (
     <Box
       className={className}
-      sx={{
+      sx={(t) => ({
         position: 'relative',
         width: '100%',
         overflow: 'hidden',
-        bgcolor: 'action.hover',
+        // Warm deep stone when overlaid with text so loading states never drop
+        // white copy onto pale grey.
+        bgcolor: gradient
+          ? t.palette.mode === 'dark'
+            ? '#241F1C'
+            : '#3D3631'
+          : 'background.elevated',
         borderRadius: radius,
         aspectRatio: aspect,
         '&:hover img.zoomable': zoomOnHover
-          ? { transform: 'scale(1.05)' }
+          ? { transform: 'scale(1.04)' }
           : undefined,
-      }}
+      })}
     >
       {current ? (
         <Image
@@ -111,16 +117,15 @@ export function Photo({
           sx={(t) => {
             const strong = gradientStrength === 'strong';
             const dark = t.palette.mode === 'dark';
-            const base = strong ? (dark ? 0.85 : 0.78) : dark ? 0.72 : 0.45;
+            const base = strong ? (dark ? 0.88 : 0.82) : dark ? 0.78 : 0.68;
+            const mid = strong ? 0.42 : 0.26;
             return {
               pointerEvents: 'none',
               position: 'absolute',
               insetInline: 0,
               bottom: 0,
-              height: strong ? '68%' : '50%',
-              background: strong
-                ? `linear-gradient(to top, rgba(0,0,0,${base}), rgba(0,0,0,0.10) 52%, rgba(0,0,0,0) 78%)`
-                : `linear-gradient(to top, rgba(0,0,0,${base}), rgba(0,0,0,0) 60%)`,
+              height: strong ? '72%' : '62%',
+              background: `linear-gradient(to top, rgba(18,15,12,${base}) 0%, rgba(18,15,12,${mid}) 48%, rgba(18,15,12,0) 100%)`,
             };
           }}
         />

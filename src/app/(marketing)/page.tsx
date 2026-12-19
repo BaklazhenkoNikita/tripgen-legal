@@ -317,34 +317,52 @@ export default function LandingPage() {
         </Box>
       </Section>
 
-      {/* MCP connector callout (legal-merge addition) */}
-      <Section width="prose" containerSx={{ textAlign: 'center' }}>
-        <Box>
-          <Eyebrow component="span">New</Eyebrow>
-          <Typography variant="h3" component="h3" sx={{ mt: 1.5, color: 'text.primary' }}>
-            Connect Periplo to Claude or ChatGPT
-          </Typography>
-          <Typography sx={{ mt: 1.5, color: 'text.secondary' }}>
-            Bring real-time travel planning into your AI tools — itineraries, places, and prices,
-            on demand.
-          </Typography>
-          <Box
+      {/* MCP connector callout — framed bento card so it holds visual weight */}
+      <Section width="content" sx={{ pt: { xs: 2, md: 3 } }}>
+        <Box
+          sx={{
+            position: 'relative',
+            overflow: 'hidden',
+            borderRadius: 3,
+            border: '1px solid',
+            borderColor: 'divider',
+            bgcolor: 'background.paper',
+            backgroundImage:
+              'radial-gradient(50% 90% at 92% 15%, rgba(var(--tg-palette-secondary-mainChannel) / 0.08) 0%, transparent 70%), radial-gradient(45% 85% at 8% 90%, rgba(var(--tg-palette-primary-mainChannel) / 0.07) 0%, transparent 70%)',
+            px: { xs: 3, sm: 5 },
+            py: { xs: 4, sm: 5 },
+            display: 'flex',
+            flexDirection: { xs: 'column', md: 'row' },
+            alignItems: { xs: 'flex-start', md: 'center' },
+            justifyContent: 'space-between',
+            gap: 3,
+            boxShadow: 'var(--tg-shadow-card)',
+          }}
+        >
+          <Box sx={{ maxWidth: 620 }}>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
+              <Eyebrow component="span">New · MCP Connector</Eyebrow>
+              <Badge tone="neutral" size="sm">Claude</Badge>
+              <Badge tone="neutral" size="sm">ChatGPT</Badge>
+            </Box>
+            <Typography variant="h3" component="h3" sx={{ mt: 1.5, color: 'text.primary' }}>
+              Connect Periplo to Claude or ChatGPT
+            </Typography>
+            <Typography sx={{ mt: 1, color: 'text.secondary' }}>
+              Bring live itineraries, curated places, maps, and real prices directly into your
+              favorite AI assistant — on demand.
+            </Typography>
+          </Box>
+          <Button
             component={Link}
             href="/legal/mcp"
-            sx={{
-              mt: 2,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 0.5,
-              ...textScale.label,
-              color: 'primary.main',
-              textDecoration: 'none',
-              '&:hover': { textDecoration: 'underline' },
-            }}
+            variant="outlined"
+            color="primary"
+            endIcon={<ArrowRight size={15} />}
+            sx={{ flexShrink: 0, borderRadius: 999, px: 2.75 }}
           >
             See how it works
-            <ArrowRight size={14} aria-hidden />
-          </Box>
+          </Button>
         </Box>
       </Section>
 

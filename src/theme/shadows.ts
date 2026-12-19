@@ -1,17 +1,9 @@
-/* Theme-aware shadow tokens.
+/* Theme-aware shadow tokens — Warm Linen & Clay (Option A).
  *
- * Light mode keeps the existing "charcoal-on-white" shadow language
- * (rgba(34,34,34,*) variants). Dark mode uses deeper near-black shadows
- * because dark surfaces need stronger separation, and a faint inset
- * hairline so cards don't melt into the background.
- *
- * Usage in sx:
- *   import { tgShadow } from '@/theme/shadows';
- *   sx={{ boxShadow: (t) => tgShadow(t, 'card') }}
- *   sx={{ '&:hover': { boxShadow: (t) => tgShadow(t, 'cardHover') } }}
- *
- * Usage inside a MUI styleOverrides callback:
- *   ({ theme }) => ({ boxShadow: tgShadow(theme, 'card') })
+ * Light mode uses warm espresso-tinted shadows (rgba(27, 23, 20, *)) with
+ * crisp hairline separation instead of heavy grey drop blurs. Dark mode uses
+ * deeper ambient shadows plus a subtle warm-cream inset hairline so surfaces
+ * never melt into the espresso floor.
  */
 
 export type TgShadowKey =
@@ -33,49 +25,41 @@ export type TgShadowKey =
   | 'segmentThumb';
 
 const lightShadows: Record<TgShadowKey, string> = {
-  card:               '0 2px 8px rgba(34, 34, 34, 0.05)',
-  cardHover:          '0 8px 24px rgba(34, 34, 34, 0.10)',
-  appBar:             '0 12px 32px rgba(34, 34, 34, 0.08)',
-  dropdown:           '0 8px 24px rgba(34, 34, 34, 0.10)',
-  sheet:              '0 24px 48px rgba(34, 34, 34, 0.18)',
-  toast:              '0 8px 24px rgba(34, 34, 34, 0.10)',
-  tooltip:            '0 2px 6px rgba(0, 0, 0, 0.18)',
-  // Kept low: a deep drop made every filled CTA look like it floated off
-  // the page (e.g. "New trip" next to a heading).
-  primaryButton:      '0 2px 8px rgba(196, 96, 58, 0.18)',
-  primaryButtonHover: '0 6px 16px rgba(154, 74, 45, 0.22)',
-  // Map glass chips (close button, place-count, legend pills): inset hairline
-  // + low-opacity drop. Inset hairline reads on top of the blurred backdrop.
-  mapOverlay:         'inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.10)',
-  mapOverlaySmall:    'inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.06)',
-  popup:              '0 8px 24px rgba(0, 0, 0, 0.14)',
-  cluster:            '0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.12)',
-  transitLabel:       '0 1px 2px rgba(0, 0, 0, 0.10)',
-  markerLabel:        '0 1px 3px rgba(0, 0, 0, 0.5)',
-  // Raised "thumb" of a segmented control (active desktop nav section).
-  segmentThumb:       '0 0 0 1px rgba(34, 34, 34, 0.05), 0 1px 3px rgba(34, 34, 34, 0.10)',
+  card:               '0 1px 2px rgba(27, 23, 20, 0.04), 0 4px 12px rgba(27, 23, 20, 0.03)',
+  cardHover:          '0 4px 10px rgba(27, 23, 20, 0.06), 0 12px 28px rgba(27, 23, 20, 0.08)',
+  appBar:             '0 1px 2px rgba(27, 23, 20, 0.03)',
+  dropdown:           '0 4px 12px rgba(27, 23, 20, 0.07), 0 16px 32px rgba(27, 23, 20, 0.09)',
+  sheet:              '0 16px 40px rgba(27, 23, 20, 0.14), 0 2px 8px rgba(27, 23, 20, 0.06)',
+  toast:              '0 8px 24px rgba(27, 23, 20, 0.10)',
+  tooltip:            '0 2px 6px rgba(27, 23, 20, 0.18)',
+  primaryButton:      '0 1px 3px rgba(184, 80, 44, 0.20), 0 4px 12px rgba(184, 80, 44, 0.14)',
+  primaryButtonHover: '0 4px 12px rgba(146, 61, 31, 0.24), 0 8px 20px rgba(146, 61, 31, 0.16)',
+  mapOverlay:         'inset 0 0 0 1px rgba(27, 23, 20, 0.07), 0 4px 12px rgba(27, 23, 20, 0.10)',
+  mapOverlaySmall:    'inset 0 0 0 1px rgba(27, 23, 20, 0.07), 0 2px 6px rgba(27, 23, 20, 0.06)',
+  popup:              '0 8px 24px rgba(27, 23, 20, 0.14)',
+  cluster:            '0 0 0 1px rgba(27, 23, 20, 0.07), 0 4px 12px rgba(27, 23, 20, 0.12)',
+  transitLabel:       '0 1px 2px rgba(27, 23, 20, 0.10)',
+  markerLabel:        '0 1px 3px rgba(0, 0, 0, 0.45)',
+  segmentThumb:       '0 0 0 1px rgba(27, 23, 20, 0.06), 0 1px 3px rgba(27, 23, 20, 0.08)',
 };
 
 const darkShadows: Record<TgShadowKey, string> = {
-  // Hairline outset + deeper drop shadow. The hairline gives surfaces
-  // a visible edge against the near-black background.
-  card:               '0 0 0 1px rgba(255, 255, 255, 0.04), 0 2px 6px rgba(0, 0, 0, 0.45)',
-  cardHover:          '0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.55)',
-  appBar:             '0 0 0 1px rgba(255, 255, 255, 0.04), 0 12px 32px rgba(0, 0, 0, 0.55)',
-  dropdown:           '0 0 0 1px rgba(255, 255, 255, 0.06), 0 12px 28px rgba(0, 0, 0, 0.6)',
-  sheet:              '0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 48px rgba(0, 0, 0, 0.7)',
-  toast:              '0 0 0 1px rgba(255, 255, 255, 0.06), 0 12px 28px rgba(0, 0, 0, 0.6)',
+  card:               '0 0 0 1px rgba(242, 232, 222, 0.05), 0 2px 6px rgba(0, 0, 0, 0.42)',
+  cardHover:          '0 0 0 1px rgba(242, 232, 222, 0.08), 0 10px 26px rgba(0, 0, 0, 0.52)',
+  appBar:             'none',
+  dropdown:           '0 0 0 1px rgba(242, 232, 222, 0.08), 0 12px 28px rgba(0, 0, 0, 0.6)',
+  sheet:              '0 0 0 1px rgba(242, 232, 222, 0.08), 0 24px 48px rgba(0, 0, 0, 0.7)',
+  toast:              '0 0 0 1px rgba(242, 232, 222, 0.08), 0 12px 28px rgba(0, 0, 0, 0.6)',
   tooltip:            '0 2px 6px rgba(0, 0, 0, 0.6)',
-  // Slightly muted tint so the terracotta glow doesn't blow out on dark.
-  primaryButton:      '0 2px 8px rgba(196, 96, 58, 0.28)',
-  primaryButtonHover: '0 6px 16px rgba(196, 96, 58, 0.36)',
-  mapOverlay:         'inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.5)',
-  mapOverlaySmall:    'inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.5)',
+  primaryButton:      '0 2px 8px rgba(220, 120, 80, 0.24)',
+  primaryButtonHover: '0 6px 16px rgba(220, 120, 80, 0.34)',
+  mapOverlay:         'inset 0 0 0 1px rgba(242, 232, 222, 0.10), 0 4px 12px rgba(0, 0, 0, 0.5)',
+  mapOverlaySmall:    'inset 0 0 0 1px rgba(242, 232, 222, 0.10), 0 2px 6px rgba(0, 0, 0, 0.5)',
   popup:              '0 8px 24px rgba(0, 0, 0, 0.6)',
-  cluster:            '0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 12px rgba(0, 0, 0, 0.5)',
+  cluster:            '0 0 0 1px rgba(242, 232, 222, 0.06), 0 4px 12px rgba(0, 0, 0, 0.5)',
   transitLabel:       '0 1px 2px rgba(0, 0, 0, 0.5)',
   markerLabel:        '0 1px 3px rgba(0, 0, 0, 0.7)',
-  segmentThumb:       '0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(0, 0, 0, 0.45)',
+  segmentThumb:       '0 0 0 1px rgba(242, 232, 222, 0.08), 0 1px 3px rgba(0, 0, 0, 0.45)',
 };
 
 type ThemeWithMode = { palette: { mode?: 'light' | 'dark' } };

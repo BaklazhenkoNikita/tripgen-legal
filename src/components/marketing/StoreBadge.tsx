@@ -59,18 +59,31 @@ export function StoreBadge({ platform, state = 'coming-soon', href }: StoreBadge
         display: 'inline-flex',
         alignItems: 'center',
         gap: 1.25,
-        px: 2,
+        px: 2.25,
         py: 1,
         borderRadius: 999,
+        border: '1px solid transparent',
         bgcolor: 'text.primary',
         color: 'background.paper',
         textDecoration: 'none',
         cursor: isInteractive ? 'pointer' : 'default',
         opacity: isInteractive ? 1 : 0.85,
-        transition: 'transform 0.18s ease, opacity 0.18s ease',
+        transition: 'transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease',
         '&:hover': isInteractive
           ? { transform: 'translateY(-1px)' }
           : undefined,
+        '[data-tg-color-scheme="dark"] &': {
+          borderColor: 'rgba(242, 232, 222, 0.18)',
+          bgcolor: 'rgba(242, 232, 222, 0.08)',
+          color: 'text.primary',
+          '&:hover': isInteractive
+            ? {
+                transform: 'translateY(-1px)',
+                bgcolor: 'rgba(242, 232, 222, 0.14)',
+                borderColor: 'rgba(242, 232, 222, 0.30)',
+              }
+            : undefined,
+        },
       }}
     >
       <Glyph size={20} aria-hidden style={{ flexShrink: 0 }} />

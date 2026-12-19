@@ -4,6 +4,7 @@ import { X, type LucideIcon } from 'lucide-react';
 import { useCategoryCounts } from '@/hooks/useCategoryCounts';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { getCategoryIcon } from '@/lib/categoryIcons';
+import { extractThematicEntries, getCategoryShortLabel } from '@/lib/categoryMeta';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import { alpha } from '@mui/material/styles';
@@ -44,10 +45,7 @@ export function CategoryChips({ city, active, onChange, hideCategories }: Props)
     );
   }
 
-  const counts = data?.counts ?? {};
-  const entries = Object.entries(counts)
-    .filter(([cat]) => !hidden?.has(cat.toLowerCase()))
-    .sort((a, b) => b[1] - a[1]);
+  const entries = extractThematicEntries(data, hidden);
   if (entries.length === 0) return null;
 
   return (
@@ -84,11 +82,11 @@ export function CategoryChips({ city, active, onChange, hideCategories }: Props)
       {entries.map(([cat, count]) => (
         <Chip
           key={cat}
-          label={cat}
+          label={getCategoryShortLabel(cat)}
           icon={getCategoryIcon(cat)}
           count={count}
-          selected={active === cat}
-          onClick={() => onChange(active === cat ? null : cat)}
+          selected={active?.toLowerCase() === cat.toLowerCase()}
+          onClick={() => onChange(active?.toLowerCase() === cat.toLowerCase() ? null : cat)}
         />
       ))}
       {active ? (

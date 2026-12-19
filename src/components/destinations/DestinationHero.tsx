@@ -14,6 +14,8 @@ import { displayDestination } from '@/lib/cities/normalizeCity';
 import { isPreOptimizedImage } from '@/lib/imageSource';
 import { markImageBroken, useOrderedImages } from '@/lib/brokenImages';
 import { CityPickerPopover } from './CityPickerPopover';
+import { destinations } from '@/data/destinations';
+import { fontDisplay } from '@/theme/standards';
 import type { DestinationInfo } from '@/types';
 import { Eyebrow } from '@/components/layout/Eyebrow';
 
@@ -24,8 +26,8 @@ interface Props {
   /** Photos to use when the destination info has none of its own. */
   fallbackImages?: readonly string[];
   /**
-   * `compact` — trip workspace banner: 200/240px tall, static title (no city
-   * picker), city-only title with the country as eyebrow. `default` — the
+   * `compact` — trip workspace banner: 224/248px min-height, static title (no
+   * city picker), city-only title with the country as eyebrow. `default` — the
    * full explore hero with the city picker.
    */
   variant?: 'default' | 'compact';
@@ -34,18 +36,25 @@ interface Props {
 }
 
 const SWIPE_THRESHOLD = 40;
-// Hero overlay gradient — strengthened in dark mode so cream-cream city
-// labels stay legible over a dark page background bleeding through any
-// translucent areas of the photo.
+// Warm-espresso 3-stop scrim for crisp WCAG AA+ contrast over bright photography.
 const HERO_GRADIENT_LIGHT =
-  'linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.8) 100%)';
+  'linear-gradient(180deg, rgba(18,15,12,0.06) 0%, rgba(18,15,12,0.28) 42%, rgba(18,15,12,0.68) 76%, rgba(18,15,12,0.88) 100%)';
 const HERO_GRADIENT_DARK =
-  'linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.7) 72%, rgba(0,0,0,0.9) 100%)';
+  'linear-gradient(180deg, rgba(14,12,10,0.12) 0%, rgba(14,12,10,0.38) 42%, rgba(14,12,10,0.78) 76%, rgba(14,12,10,0.92) 100%)';
+
+function findCuratedHeroImage(cityName: string): string | null {
+  const normalized = cityName.trim().toLowerCase();
+  if (!normalized) return null;
+  const match =
+    destinations.find((d) => d.city.toLowerCase() === normalized) ??
+    destinations.find((d) => normalized.startsWith(`${d.city.toLowerCase()},`)) ??
+    destinations.find((d) => normalized.startsWith(d.city.toLowerCase()));
+  return match?.heroImage ?? null;
+}
 
 /** Shared overlay-style hero used on both the destination explore page and the
- *  trip detail page. Image fills a fixed-height container; country/city/
- *  short description/facts strip are rendered as a single overlay. The full
- *  long-form content lives in CityOverview rendered below the hero. */
+ *  trip detail page. Uses flex flow so content never clips vertically on narrow
+ *  screens even with wrapped metadata or trailing chips. */
 export function DestinationHero({
   city,
   info,
@@ -60,12 +69,17 @@ export function DestinationHero({
   const altText = `${titleText}${country ? `, ${country}` : ''}`;
 
   const candidatePhotos = useMemo(() => {
+    const curated = findCuratedHeroImage(place.city || city);
     const fromInfo = (info?.images ?? [])
       .map((img) => img?.url ?? '')
       .filter((url) => url.length > 0);
-    if (fromInfo.length > 0) return fromInfo;
-    return fallbackImages ?? [];
-  }, [info?.images, fallbackImages]);
+    const combined: string[] = [];
+    if (curated) combined.push(curated);
+    for (const url of fromInfo.length > 0 ? fromInfo : (fallbackImages ?? [])) {
+      if (url && !combined.includes(url)) combined.push(url);
+    }
+    return combined;
+  }, [city, place.city, info?.images, fallbackImages]);
   // Photos that fail to load move to the end, so the hero opens on a working
   // photo instead of an empty slide when the first one is broken.
   const { ordered: photos, isBroken } = useOrderedImages(candidatePhotos);
@@ -137,14 +151,17 @@ export function DestinationHero({
         position: 'relative',
         overflow: 'hidden',
         borderRadius: 3,
-        height: compact ? { xs: 200, md: 240 } : { xs: 280, md: 400 },
-        bgcolor: 'action.hover',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-end',
+        minHeight: compact ? { xs: 224, sm: 240, md: 256 } : { xs: 300, md: 420 },
+        bgcolor: '#2B2622',
         outline: 'none',
-        // Neutral fallback when there is no image at all.
+        // Warm fallback when there is no image at all.
         ...(total === 0
           ? {
               background:
-                'linear-gradient(135deg, rgba(196,96,58,0.12), rgba(216,133,100,0.04))',
+                'linear-gradient(135deg, #2D2622 0%, #4A3931 100%)',
             }
           : null),
       }}
@@ -244,29 +261,27 @@ export function DestinationHero({
         </>
       ) : null}
 
-      {/* Bottom content: title stack left, optional trailing slot right. */}
+      {/* Bottom content: sits in normal flex flow so text never clips at the top edge. */}
       <Box
         sx={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          bottom: 0,
+          position: 'relative',
           zIndex: 2,
           display: 'flex',
           flexDirection: { xs: 'column', sm: 'row' },
           alignItems: { xs: 'flex-start', sm: 'flex-end' },
           justifyContent: 'space-between',
-          gap: 2,
-          p: { xs: 2.5, sm: 3 },
+          gap: { xs: 1.5, sm: 2 },
+          px: { xs: 2.5, sm: 3.5 },
+          pt: compact ? { xs: 5, sm: 6 } : { xs: 8, sm: 10 },
           // Reserve room for the dot strip.
-          pb: hasMany ? { xs: 4.5, sm: 5 } : { xs: 2.5, sm: 3 },
+          pb: hasMany ? { xs: 4.5, sm: 5 } : { xs: 2.5, sm: 3.5 },
         }}
       >
       <Box
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 1,
+          gap: 0.75,
           minWidth: 0,
           maxWidth: 720,
         }}
@@ -278,12 +293,13 @@ export function DestinationHero({
           <Typography
             component="h1"
             sx={{
-              fontSize: { xs: 28, sm: 36 },
-              fontWeight: 700,
+              fontFamily: fontDisplay,
+              fontSize: { xs: 34, sm: 44 },
+              fontWeight: 500,
               color: 'common.white',
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-              textShadow: '0 2px 12px rgba(0,0,0,0.5)',
+              lineHeight: 1.08,
+              letterSpacing: '-0.025em',
+              textShadow: '0 2px 14px rgba(0,0,0,0.45)',
               m: 0,
             }}
           >
@@ -332,14 +348,13 @@ export function DestinationHero({
             component="h1"
             className="city-name"
             sx={{
-              fontSize: { xs: 28, sm: 44 },
-              fontWeight: 600,
+              fontFamily: fontDisplay,
+              fontSize: { xs: 36, sm: 52 },
+              fontWeight: 500,
               color: 'common.white',
-              // 1.0 crops tall ascenders/diacritics (e.g. accented city names)
-              // against the hero's overflow:hidden top edge; 1.12 adds leading.
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-              textShadow: '0 2px 12px rgba(0,0,0,0.5)',
+              lineHeight: 1.08,
+              letterSpacing: '-0.025em',
+              textShadow: '0 2px 14px rgba(0,0,0,0.45)',
               m: 0,
             }}
           >
@@ -418,9 +433,21 @@ function buildFacts(info?: DestinationInfo | null): string[] {
   const out: string[] = [];
   if (info.currency) out.push(info.currency);
   if (info.language) out.push(info.language);
-  if (info.timezone) out.push(info.timezone);
+  if (info.timezone) out.push(clampTimezone(info.timezone));
   if (info.climate) out.push(clampClimate(info.climate));
   return out;
+}
+
+// Collapse verbose server timezone strings like
+// "Central European Time (CET), UTC+1 (or CEST, UTC+2 during summer)" → "CET · UTC+1".
+function clampTimezone(tz: string): string {
+  const clean = tz.trim();
+  const abbr = clean.match(/\(([A-Z]{2,5})\)/)?.[1];
+  const offset = clean.match(/UTC[+-]\d+(?::\d+)?/i)?.[0]?.toUpperCase();
+  if (abbr && offset) return `${abbr} (${offset})`;
+  if (offset) return offset;
+  const firstClause = clean.split(/[;(,]/)[0]?.trim() ?? clean;
+  return firstClause.length > 26 ? `${firstClause.slice(0, 25)}…` : firstClause;
 }
 
 // Climate names are single words ("Mediterranean", "Tropical"). If the server

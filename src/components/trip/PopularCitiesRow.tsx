@@ -8,7 +8,7 @@ import { destinations } from '@/data/destinations';
 import { formatDateRange, isoDateOffset } from '@/lib/date';
 import { Photo } from '@/components/ui/Photo';
 import { tgShadow } from '@/theme/shadows';
-import { photoTextShadow, radii, textScale } from '@/theme/standards';
+import { fontDisplay, radii, textScale } from '@/theme/standards';
 
 const FEATURED_SLUGS = [
   'paris-5-days',
@@ -50,9 +50,8 @@ interface Props {
 }
 
 /**
- * Photo cards for one-click trip presets. 3×2 grid from `md`, a horizontal
- * scroller below it. Lives inside the page container so its edges line up
- * with the form card above.
+ * Editorial photo cards for one-click trip presets. Uses crisp below-photo
+ * captions so titles, taglines, and dates stay effortlessly scannable.
  */
 export function PopularCitiesRow({ onSelect }: Props) {
   if (FEATURED_DESTINATIONS.length === 0) return null;
@@ -73,7 +72,6 @@ export function PopularCitiesRow({ onSelect }: Props) {
         scrollSnapType: { xs: 'x mandatory', md: 'none' },
         scrollbarWidth: 'none',
         '&::-webkit-scrollbar': { display: 'none' },
-        // Bleed the mobile scroller to the screen edge, keep the first card aligned.
         mx: { xs: -2, sm: -3, md: 0 },
         px: { xs: 2, sm: 3, md: 0 },
         pb: { xs: 1, md: 0 },
@@ -99,16 +97,26 @@ export function PopularCitiesRow({ onSelect }: Props) {
               aria-label={`Start a ${dest.days}-day trip to ${dest.city}`}
               sx={{
                 position: 'relative',
-                display: 'block',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'stretch',
                 width: '100%',
+                height: '100%',
                 textAlign: 'left',
                 borderRadius: radii.card,
+                border: '1px solid',
+                borderColor: 'divider',
+                bgcolor: 'background.paper',
                 overflow: 'hidden',
                 boxShadow: (t: Theme) => tgShadow(t, 'card'),
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
                 '&:hover': {
                   transform: 'translateY(-2px)',
+                  borderColor: (t: Theme) => alpha(t.palette.text.primary, 0.22),
                   boxShadow: (t: Theme) => tgShadow(t, 'cardHover'),
+                },
+                '&:hover .popular-city-title': {
+                  color: 'primary.main',
                 },
                 '&:focus-visible': {
                   outline: 'none',
@@ -116,35 +124,73 @@ export function PopularCitiesRow({ onSelect }: Props) {
                 },
               }}
             >
-              <Photo
-                src={dest.heroImage}
-                alt=""
-                aspect="16/10"
-                gradient
-                gradientStrength="strong"
-                zoomOnHover
-                sizes="(max-width: 900px) 72vw, 360px"
-              />
-              <Box
-                sx={{
-                  position: 'absolute',
-                  insetInline: 0,
-                  bottom: 0,
-                  p: 2,
-                  color: 'common.white',
-                  textShadow: photoTextShadow,
-                }}
-              >
-                <Typography component="span" sx={{ ...textScale.title, display: 'block', color: 'inherit' }}>
-                  {dest.city}
-                </Typography>
+              <Box sx={{ position: 'relative', width: '100%' }}>
+                <Photo
+                  src={dest.heroImage}
+                  alt=""
+                  aspect="16/10"
+                  zoomOnHover
+                  sizes="(max-width: 900px) 72vw, 360px"
+                />
+                <Box
+                  component="span"
+                  sx={{
+                    position: 'absolute',
+                    top: 10,
+                    right: 10,
+                    px: 1.25,
+                    py: 0.375,
+                    borderRadius: 999,
+                    bgcolor: 'rgba(27, 23, 20, 0.72)',
+                    backdropFilter: 'blur(8px)',
+                    color: 'common.white',
+                    fontSize: 11,
+                    fontWeight: 600,
+                    fontVariantNumeric: 'tabular-nums',
+                    letterSpacing: '0.02em',
+                  }}
+                >
+                  {dest.days} days
+                </Box>
+              </Box>
+              <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 0.375, flex: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 1 }}>
+                  <Typography
+                    component="span"
+                    className="popular-city-title"
+                    sx={{
+                      fontFamily: fontDisplay,
+                      fontSize: '1.25rem',
+                      fontWeight: 500,
+                      lineHeight: 1.2,
+                      letterSpacing: '-0.015em',
+                      color: 'text.primary',
+                      transition: 'color 150ms',
+                    }}
+                  >
+                    {dest.city}
+                  </Typography>
+                  {range ? (
+                    <Typography
+                      component="span"
+                      sx={{
+                        ...textScale.meta,
+                        color: 'text.secondary',
+                        fontVariantNumeric: 'tabular-nums',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {range}
+                    </Typography>
+                  ) : null}
+                </Box>
                 {tagline ? (
                   <Typography
                     component="span"
                     sx={{
                       ...textScale.meta,
-                      display: 'block',
-                      color: 'rgba(255,255,255,0.88)',
+                      fontWeight: 400,
+                      color: 'text.secondary',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
@@ -153,12 +199,6 @@ export function PopularCitiesRow({ onSelect }: Props) {
                     {tagline}
                   </Typography>
                 ) : null}
-                <Typography
-                  component="span"
-                  sx={{ ...textScale.meta, display: 'block', mt: 0.5, fontWeight: 600, color: 'inherit' }}
-                >
-                  {range ? `${range} · ${dest.days} days` : `${dest.days} days`}
-                </Typography>
               </Box>
             </ButtonBase>
           </Box>

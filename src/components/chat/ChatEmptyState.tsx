@@ -2,11 +2,11 @@
 
 import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
-import { CloudSun, Route, Sparkles, Stethoscope, Utensils, Wallet, Wand2, type LucideIcon } from 'lucide-react';
+import { CloudSun, Compass, Route, Sparkles, Stethoscope, Utensils, Wallet, Wand2, type LucideIcon } from 'lucide-react';
 import { useActiveTrip } from '@/contexts';
 import { useTripDetail } from '@/hooks/useTripDetail';
 import { useTripInsights } from '@/hooks/useTripInsights';
-import { minTap, radii } from '@/theme/standards';
+import { fontDisplay, minTap, radii } from '@/theme/standards';
 import { QuickActions } from './QuickActions';
 import { AskPeriploIcon } from './AskPeriploIcon';
 import { getPlaceQuickActions } from '@/lib/chat/quickActions';
@@ -26,6 +26,7 @@ const TRIP_CAPABILITIES: Capability[] = [
   { icon: Wallet, title: 'Estimate costs', body: 'Activity spend per day', prompt: 'Estimate the activity costs for my trip.' },
   { icon: Utensils, title: 'Find food nearby', body: 'Restaurants near your stops', prompt: 'Suggest restaurants near my stops on day 1.' },
   { icon: Route, title: 'Walking route', body: 'Distances between stops', prompt: 'How far apart are the stops on day 1? Is it walkable?' },
+  { icon: Compass, title: 'Swap in hidden gems', body: 'Trade tourist crowds for local picks', prompt: 'Suggest a couple of lesser-known local gems I could swap into my itinerary.' },
 ];
 
 interface Props {
@@ -127,7 +128,7 @@ export function ChatEmptyState({ tripId, city, place, onPick, disabled }: Props)
         <Eyebrow icon={Sparkles}>
           {destination ? `Planning ${destination}${days ? ` · ${days} ${days === 1 ? 'day' : 'days'}` : ''}` : 'Your trip'}
         </Eyebrow>
-        <Box component="h2" sx={{ m: 0, mt: 0.5, fontSize: 24, fontWeight: 600, lineHeight: 1.25, color: 'text.primary' }}>
+        <Box component="h2" sx={{ m: 0, mt: 0.75, fontFamily: fontDisplay, fontSize: { xs: 28, sm: 34 }, fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.15, color: 'text.primary' }}>
           How can I help with your trip?
         </Box>
       </Box>

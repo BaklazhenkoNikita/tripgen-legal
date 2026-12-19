@@ -7,8 +7,12 @@ import { queryKeys } from '@/lib/query/keys';
 
 export interface CategoryCountsResponse {
   city: string;
+  /** Legacy counts including synthetic source totals (kept for mobile compat). */
   counts: Record<string, number>;
-  total: number;
+  /** Deduplicated thematic category counts matching `/api/v4/browse/{city}` 1:1. */
+  categories?: Record<string, number>;
+  /** Total unique browsable items across the city. */
+  total?: number;
 }
 
 /** Category-chip counts for a city's activities feed. */

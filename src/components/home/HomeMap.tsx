@@ -12,7 +12,12 @@ import { alpha } from '@mui/material/styles';
 const LeafletMap = dynamic(() => import('@/components/map/Map'), {
   ssr: false,
   loading: () => (
-    <Skeleton style={{ height: '100%', width: '100%', borderRadius: 16 }} />
+    <Skeleton
+      variant="block"
+      width="100%"
+      height="100%"
+      style={{ borderRadius: 16 }}
+    />
   ),
 });
 

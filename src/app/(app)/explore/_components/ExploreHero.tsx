@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, MapPin, Search } from 'lucide-react';
 import Box from '@mui/material/Box';
-import { textScale } from '@/theme/standards';
+import { fontDisplay, textScale } from '@/theme/standards';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
 import Paper from '@mui/material/Paper';
@@ -161,7 +161,7 @@ export function ExploreHero() {
               onKeyDown={(e) => {
                 if (e.key === 'Escape') setOpen(false);
               }}
-              placeholder="Search a city — Tokyo, Lisbon, Mexico City..."
+              placeholder="Search a city — Tokyo, Lisbon…"
               inputProps={{
                 'aria-label': 'Search a city',
                 'aria-autocomplete': 'list',
@@ -170,8 +170,9 @@ export function ExploreHero() {
               fullWidth
               sx={{
                 flex: 1,
+                pr: 1,
                 py: { xs: 1.65, sm: 1.9 },
-                fontSize: { xs: 16, sm: 17 },
+                fontSize: { xs: 15, sm: 16 },
                 fontFamily: 'var(--font-body)',
                 color: 'text.primary',
                 '& input::placeholder': { color: 'text.disabled', opacity: 1 },
@@ -344,11 +345,12 @@ export function ExploreHero() {
                   <Typography
                     component="div"
                     sx={{
-                      fontSize: 30,
-                      lineHeight: 1.1,
-                      fontWeight: 700,
-                      letterSpacing: 0,
-                      textShadow: '0 2px 10px rgba(0,0,0,0.42)',
+                      fontFamily: fontDisplay,
+                      fontSize: 34,
+                      lineHeight: 1.08,
+                      fontWeight: 500,
+                      letterSpacing: '-0.02em',
+                      textShadow: '0 2px 10px rgba(0,0,0,0.45)',
                     }}
                   >
                     {currentCity}

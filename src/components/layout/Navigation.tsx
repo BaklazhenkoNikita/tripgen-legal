@@ -33,7 +33,6 @@ import { alpha, type Theme } from '@mui/material/styles';
 import { CreditBadge } from '@/components/credits/CreditBadge';
 import { ProBadge } from '@/components/credits/ProBadge';
 import { ThemeToggle, ThemeTogglePopover } from '@/components/ui/ThemeToggle';
-import { tgShadow } from '@/theme/shadows';
 import { minTap, radii, textScale } from '@/theme/standards';
 import { useSubscriptionOptional } from '@/contexts/SubscriptionContext';
 import { useLastChatId } from '@/components/chat/lastChatStorage';
@@ -173,27 +172,23 @@ export function Navigation() {
           width: '100%',
           height: 64,
           minHeight: 64,
-          // Grid keeps the nav centered against the viewport regardless of
-          // left/right content widths (the right cluster is wider than the
-          // logo, so flex `space-between` would offset it). When one side's
-          // content outgrows its half, `1fr` (min = content) lets the nav
-          // slide over instead of overlapping — see the width tiers above.
+          // minmax(0, 1fr) prevents side clusters from pushing the center nav
+          // off-screen at intermediate tablet/laptop widths (900–1180px).
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr auto', md: '1fr auto 1fr' },
+          gridTemplateColumns: { xs: '1fr auto', md: 'minmax(0, 1fr) auto minmax(0, 1fr)' },
           alignItems: 'center',
-          columnGap: 2,
+          columnGap: { xs: 1.5, md: 2 },
           px: { xs: 2, sm: 3 },
         }}
       >
-        {/* No `minWidth: 0` here: the `1fr` column must keep this cluster's
-            content width as its floor, or the trip switcher slides under
-            the nav instead of the nav sliding right. */}
         <Box
           sx={{
             justifySelf: 'start',
             display: 'flex',
             alignItems: 'center',
-            gap: 2,
+            gap: { md: 1.25, lg: 2 },
+            minWidth: 0,
+            maxWidth: '100%',
           }}
         >
           <Box
@@ -205,8 +200,9 @@ export function Navigation() {
               alignItems: 'center',
               gap: 1,
               flexShrink: 0,
-              fontWeight: 600,
-              fontSize: '1.25rem',
+              fontWeight: 700,
+              fontSize: '1.175rem',
+              letterSpacing: '-0.025em',
               color: 'text.primary',
               textDecoration: 'none',
             }}
@@ -223,14 +219,11 @@ export function Navigation() {
                 display: 'block',
               }}
             />
-            <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center' }}>
-              <span>Peri</span>
-              <Box component="span" sx={{ color: 'primary.main' }}>plo</Box>
-            </Box>
+            <span>Periplo</span>
           </Box>
           {/* Active-trip context switcher — keeps the product anchored to one
               trip and makes the AI contextual. Renders nothing when idle. */}
-          <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+          <Box sx={{ display: { xs: 'none', lg: 'block' }, minWidth: 0, overflow: 'hidden' }}>
             <TripSwitcher placement="toolbar" onNavigate={setPendingHref} />
           </Box>
         </Box>
@@ -295,9 +288,33 @@ export function Navigation() {
           <SignedOut>
             <Button
               variant="contained"
-              color="primary"
               size="small"
               onClick={() => openSignIn()}
+              sx={(t) => ({
+                px: 2.25,
+                py: 0.75,
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                boxShadow: 'none',
+                ...(t.palette.mode === 'dark'
+                  ? {
+                      bgcolor: 'rgba(242, 232, 222, 0.10)',
+                      color: 'text.primary',
+                      border: `1px solid ${t.palette.divider}`,
+                      '&:hover': {
+                        bgcolor: 'rgba(242, 232, 222, 0.16)',
+                        boxShadow: 'none',
+                      },
+                    }
+                  : {
+                      bgcolor: 'text.primary',
+                      color: 'background.paper',
+                      '&:hover': {
+                        bgcolor: alpha(t.palette.text.primary, 0.86),
+                        boxShadow: 'none',
+                      },
+                    }),
+              })}
             >
               Sign In
             </Button>
@@ -579,37 +596,33 @@ const hideFromSx = (minWidth: number): SxStyle => (t: Theme) => ({
   [t.breakpoints.up(minWidth)]: { display: 'none' },
 });
 
-const trackSx: SxStyle = (t: Theme) => ({
+const trackSx: SxStyle = {
   display: 'flex',
   alignItems: 'center',
-  p: `${TRACK_PAD}px`,
-  borderRadius: radii.pill,
-  bgcolor: alpha(t.palette.text.primary, t.palette.mode === 'dark' ? 0.06 : 0.05),
-  boxShadow: `inset 0 0 0 1px ${alpha(t.palette.text.primary, 0.08)}`,
-});
+  gap: 0.5,
+};
 
-/** Segmented-track item: active = raised surface "thumb" with terracotta
- *  label + icon; idle = muted text that brightens on hover. */
+/** Clean flat nav item — avoids "pills inside pills" clutter. Active item gets
+ *  a soft terracotta-tinted pill surface; idle items stay calm text until hover. */
 function trackItemSx(active: boolean, open = false): SxStyle {
   return (t: Theme) => {
     const dark = t.palette.mode === 'dark';
-    const hoverBg = alpha(t.palette.text.primary, dark ? 0.08 : 0.05);
+    const hoverBg = alpha(t.palette.text.primary, dark ? 0.07 : 0.05);
+    const activeBg = alpha(t.palette.primary.main, dark ? 0.16 : 0.10);
     return {
       ...textScale.nav,
       position: 'relative',
       display: 'inline-flex',
       alignItems: 'center',
-      gap: 1,
+      gap: 0.875,
       height: TRACK_ITEM_HEIGHT,
-      px: { md: 1, xl: 2 },
+      px: { md: 1.25, xl: 1.75 },
       borderRadius: radii.pill,
       border: 0,
       fontFamily: 'inherit',
       whiteSpace: 'nowrap',
       textDecoration: 'none',
       cursor: 'pointer',
-      // On the raised thumb (background.elevated) dark mode needs
-      // primary.light to clear 4.5:1; light mode needs primary.dark.
       color: active
         ? dark
           ? t.palette.primary.light
@@ -617,10 +630,9 @@ function trackItemSx(active: boolean, open = false): SxStyle {
         : open
           ? 'text.primary'
           : 'text.secondary',
-      bgcolor: active ? 'background.elevated' : open ? hoverBg : 'transparent',
-      boxShadow: active ? tgShadow(t, 'segmentThumb') : 'none',
-      transition: 'color 0.15s, background-color 0.15s, box-shadow 0.15s',
-      // Stretch the hit area over the track padding to a full minTap height.
+      bgcolor: active ? activeBg : open ? hoverBg : 'transparent',
+      boxShadow: 'none',
+      transition: 'color 0.15s, background-color 0.15s',
       '&::before': { content: '""', position: 'absolute', inset: `-${TRACK_PAD}px 0` },
       '& .nav-icon': {
         display: 'none',

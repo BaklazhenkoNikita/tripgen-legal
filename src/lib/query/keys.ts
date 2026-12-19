@@ -30,6 +30,8 @@ export const queryKeys = {
   },
   feeds: {
     home: (city: string) => ['feeds', 'home', city] as const,
+    browse: (city: string, params?: Record<string, unknown>) =>
+      ['feeds', 'browse', city, params ?? {}] as const,
     explore: (city: string, params?: Record<string, unknown>) =>
       ['feeds', 'explore', city, params ?? {}] as const,
     activities: (city: string, params?: Record<string, unknown>) =>
