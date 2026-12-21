@@ -36,9 +36,14 @@ export function TripAboutStrip({ info, isLoading, open, onToggle, controlsId, we
         display: 'flex',
         flexDirection: { xs: 'column', md: 'row' },
         alignItems: { xs: 'stretch', md: open ? 'flex-start' : 'center' },
-        gap: { xs: 1, md: 3 },
-        // Reserve the row while the description loads so content below doesn't jump.
-        minHeight: 44,
+        gap: { xs: 1.25, md: 2.5 },
+        px: 2,
+        py: 1,
+        borderRadius: 2,
+        border: '1px solid',
+        borderColor: 'divider',
+        bgcolor: 'background.paper',
+        minHeight: 48,
       }}
     >
       <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'baseline', gap: 1 }}>

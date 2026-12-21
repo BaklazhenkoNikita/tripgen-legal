@@ -1,14 +1,16 @@
 'use client';
 
 import { useId, useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Collapse from '@mui/material/Collapse';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import type { DestinationInfo } from '@/types';
 import { Eyebrow } from '@/components/layout/Eyebrow';
+import { textScale } from '@/theme/standards';
 
 interface Props {
   city: string;
@@ -82,25 +84,108 @@ export function CityOverviewIntro({
   const showToggle = flags.hasExtraSections || flags.introNeedsClamp;
   if (!flags.description && !flags.hasExtraSections) return null;
 
+  const quickFacts = [
+    info.bestTimeToVisit ? { label: 'Best time', value: info.bestTimeToVisit } : null,
+    info.currency ? { label: 'Currency', value: info.currency } : null,
+    info.language ? { label: 'Language', value: info.language } : null,
+  ].filter((x): x is { label: string; value: string } => Boolean(x));
+
   return (
     <SectionCard fill={fill}>
-      <Box sx={fill ? { flex: 1, minHeight: 0 } : undefined}>
+      <Box sx={fill ? { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1.5 } : undefined}>
+        <Eyebrow tone="neutral">City brief</Eyebrow>
         <ClampedText
           body={flags.description ?? `Learn more about ${city}.`}
-          clampLines={INTRO_CLAMP_LINES}
+          clampLines={3}
           expanded={open || !flags.introNeedsClamp}
         />
+        {quickFacts.length > 0 ? (
+          <Box
+            sx={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 1,
+              pt: 0.25,
+            }}
+          >
+            {quickFacts.slice(0, 3).map((fact) => (
+              <Box
+                key={fact.label}
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 0.625,
+                  px: 1.25,
+                  py: 0.5,
+                  borderRadius: 1.5,
+                  bgcolor: 'background.elevated',
+                  ...textScale.meta,
+                  maxWidth: '100%',
+                }}
+              >
+                <Box component="span" sx={{ color: 'text.secondary', fontWeight: 500, flexShrink: 0 }}>
+                  {fact.label}:
+                </Box>
+                <Box
+                  component="span"
+                  sx={{
+                    color: 'text.primary',
+                    fontWeight: 600,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                    maxWidth: 220,
+                  }}
+                >
+                  {fact.value}
+                </Box>
+              </Box>
+            ))}
+          </Box>
+        ) : null}
       </Box>
-      {showToggle ? (
-        <Box sx={{ mt: fill ? 'auto' : 0, pt: 1.25 }}>
+      <Box
+        sx={{
+          mt: fill ? 'auto' : 1.5,
+          pt: 1.75,
+          borderTop: '1px solid',
+          borderColor: 'divider',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 1.5,
+        }}
+      >
+        {showToggle ? (
           <ToggleButton
             open={open}
             onClick={onToggle}
             controls={controlsId}
-            label={open ? 'View less' : `View more about ${city}`}
+            label={open ? 'Show less' : `Full ${city} guide`}
           />
+        ) : (
+          <Box />
+        )}
+        <Box
+          component={Link}
+          href={`/trip?new=1&destination=${encodeURIComponent(city)}`}
+          sx={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 0.625,
+            ...textScale.meta,
+            fontWeight: 600,
+            color: 'primary.main',
+            textDecoration: 'none',
+            '&:hover': { color: 'primary.dark', textDecoration: 'underline', textUnderlineOffset: '3px' },
+          }}
+        >
+          <Sparkles size={13} aria-hidden />
+          Plan a {city} trip
+          <ArrowRight size={13} aria-hidden />
         </Box>
-      ) : null}
+      </Box>
     </SectionCard>
   );
 }

@@ -32,21 +32,34 @@ export const metadata: Metadata = {
 const featuredDestinations = destinations.slice(0, 12);
 const featuredPosts = blogPosts.slice(0, 3);
 
+const highlights = [
+  { metric: `${destinations.length}+`, label: 'Curated city guides' },
+  { metric: '1–14 days', label: 'Paced day-by-day plans' },
+  { metric: 'Live maps', label: 'Walk & transit estimates' },
+  { metric: 'Web · iOS · MCP', label: 'Synced everywhere' },
+];
+
 const features = [
   {
-    title: 'AI-powered itineraries',
-    description: 'Personalized day-by-day plans matched to your interests, budget, and pace.',
+    step: '01',
+    title: 'Name a city & set the pace',
+    description:
+      'Choose dates, budget, and what you love — food, architecture, nature, or hidden gems. No blank-page research.',
+    Icon: Search,
+  },
+  {
+    step: '02',
+    title: 'Get a mapped day-by-day plan',
+    description:
+      'Every stop is ordered geographically with real walking and transit times, neighborhood grouping, and curated dining picks.',
     Icon: Sparkles,
   },
   {
-    title: 'Real-time collaboration',
-    description: 'Share trips with friends and family. Edit together, see updates as they happen.',
+    step: '03',
+    title: 'Refine with AI or travel partners',
+    description:
+      'Drag stops across days, ask Periplo to rebalance a packed schedule, and share one live itinerary with friends.',
     Icon: Users,
-  },
-  {
-    title: 'Smart activity search',
-    description: 'Discover spots, restaurants, and events curated for your destination and dates.',
-    Icon: Search,
   },
 ];
 
@@ -55,17 +68,71 @@ export default function LandingPage() {
     <>
       <Hero />
 
-      {/* Features */}
+      {/* Editorial credibility & capability strip */}
+      <Box
+        component="section"
+        aria-label="Platform highlights"
+        sx={{
+          borderBottom: '1px solid var(--tg-palette-divider)',
+          bgcolor: 'background.paper',
+        }}
+      >
+        <Box
+          sx={{
+            mx: 'auto',
+            maxWidth: 1280,
+            px: { xs: 2, sm: 3 },
+            py: { xs: 2.5, md: 3 },
+            display: 'grid',
+            gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
+            gap: { xs: 2, md: 3 },
+          }}
+        >
+          {highlights.map((item) => (
+            <Box
+              key={item.label}
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 0.25,
+                pl: { md: 2.5 },
+                borderLeft: { md: '1px solid var(--tg-palette-divider)' },
+                '&:first-of-type': { borderLeft: 'none', pl: 0 },
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: { xs: '1.05rem', sm: '1.15rem' },
+                  fontWeight: 700,
+                  letterSpacing: '-0.015em',
+                  fontVariantNumeric: 'tabular-nums',
+                  color: 'text.primary',
+                }}
+              >
+                {item.metric}
+              </Typography>
+              <Typography sx={{ ...textScale.meta, fontWeight: 400, color: 'text.secondary' }}>
+                {item.label}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      {/* How Periplo works — numbered 3-step workflow progression */}
       <Section width="content">
         <Box>
-          <Typography variant="h2" sx={{ textAlign: 'center', color: 'text.primary' }}>
-            Why Periplo?
-          </Typography>
-          <Typography
-            sx={{ mx: 'auto', mt: 1.5, maxWidth: 480, textAlign: 'center', color: 'text.secondary' }}
-          >
-            Designed to spend less time researching, more time experiencing.
-          </Typography>
+          <Box sx={{ textAlign: 'center' }}>
+            <Eyebrow>How it works</Eyebrow>
+            <Typography variant="h2" sx={{ mt: 1, color: 'text.primary' }}>
+              From idea to walkable itinerary in minutes
+            </Typography>
+            <Typography
+              sx={{ mx: 'auto', mt: 1.5, maxWidth: 520, color: 'text.secondary' }}
+            >
+              Built so you spend less time juggling browser tabs and spreadsheets, and more time experiencing the city.
+            </Typography>
+          </Box>
           <Box
             sx={{
               mt: 4.5,
@@ -74,14 +141,14 @@ export default function LandingPage() {
               gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
             }}
           >
-            {features.map(({ title, description, Icon }) => (
+            {features.map(({ step, title, description, Icon }) => (
               <Box
                 key={title}
                 component="article"
                 sx={{
                   position: 'relative',
                   overflow: 'hidden',
-                  borderRadius: 2,
+                  borderRadius: 2.5,
                   border: '1px solid',
                   borderColor: 'divider',
                   bgcolor: 'background.paper',
@@ -91,35 +158,47 @@ export default function LandingPage() {
                   '&:hover': {
                     borderColor: 'text.disabled',
                     boxShadow: 'var(--tg-shadow-card-hover)',
-                    transform: 'translateY(-1px)',
+                    transform: 'translateY(-2px)',
                   },
                 }}
               >
-                <Box sx={{ position: 'relative' }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
                   <Box
                     sx={{
                       display: 'inline-flex',
-                      height: 48,
-                      width: 48,
+                      height: 44,
+                      width: 44,
                       alignItems: 'center',
                       justifyContent: 'center',
                       borderRadius: 2,
-                      bgcolor: 'rgba(var(--tg-palette-primary-mainChannel) / 0.12)',
+                      bgcolor: 'rgba(var(--tg-palette-primary-mainChannel) / 0.10)',
                       color: 'primary.main',
                     }}
                   >
-                    <Icon size={22} aria-hidden strokeWidth={1.75} />
+                    <Icon size={20} aria-hidden strokeWidth={1.75} />
                   </Box>
                   <Typography
-                    component="h3"
-                    sx={{ mt: 2.5, ...textScale.title, color: 'text.primary' }}
+                    component="span"
+                    sx={{
+                      ...textScale.meta,
+                      fontWeight: 700,
+                      fontVariantNumeric: 'tabular-nums',
+                      letterSpacing: '0.08em',
+                      color: 'text.disabled',
+                    }}
                   >
-                    {title}
-                  </Typography>
-                  <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
-                    {description}
+                    {step}
                   </Typography>
                 </Box>
+                <Typography
+                  component="h3"
+                  sx={{ mt: 2.5, ...textScale.title, color: 'text.primary' }}
+                >
+                  {title}
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
+                  {description}
+                </Typography>
               </Box>
             ))}
           </Box>

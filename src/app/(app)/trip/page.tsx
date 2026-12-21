@@ -2,12 +2,13 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState, useTransition } from 'react';
-import { RotateCcw, AlertTriangle } from 'lucide-react';
+import { RotateCcw, AlertTriangle, Map, Sparkles, SlidersHorizontal } from 'lucide-react';
 import Box from '@mui/material/Box';
 import { PageContainer } from '@/components/layout/PageContainer';
-import { SectionHeader } from '@/components/layout/SectionHeader';
+import { Eyebrow } from '@/components/layout/Eyebrow';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
+import { fontDisplay, NAV_HEIGHT, textScale } from '@/theme/standards';
 import { TripInputForm } from '@/components/trip/TripInputForm';
 import { GenerationProgress } from '@/components/trip/GenerationProgress';
 import { ClarificationDialog } from '@/components/trip/ClarificationDialog';
@@ -208,52 +209,61 @@ function TripPageInner() {
   }
 
   return (
-    <PageContainer width="content" sx={{ pt: { xs: 4, sm: 6 }, pb: { xs: 5, sm: 8 } }}>
-      <Box>
-        {phase === 'error' && error ? (
-          <Box
-            sx={(t) => ({
-              mx: 'auto',
-              mb: 3,
-              display: 'flex',
-              maxWidth: 768,
-              alignItems: 'flex-start',
-              gap: 1.5,
-              borderRadius: 1.5,
-              border: '1px solid',
-              borderColor: alpha(t.palette.error.main, 0.3),
-              bgcolor: alpha(t.palette.error.main, 0.1),
-              p: 2,
-            })}
-          >
-            <Box component={AlertTriangle} aria-hidden sx={{ mt: 0.25, width: 16, height: 16, flexShrink: 0, color: 'error.main' }} />
-            <Typography sx={{ fontSize: 14, color: 'error.dark' }}>{error}</Typography>
-          </Box>
-        ) : null}
+    <PageContainer width="wide" sx={{ pt: { xs: 3, sm: 5 }, pb: { xs: 6, sm: 9 } }}>
+      {phase === 'error' && error ? (
+        <Box
+          sx={(t) => ({
+            mb: 3,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 1.5,
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: alpha(t.palette.error.main, 0.3),
+            bgcolor: alpha(t.palette.error.main, 0.08),
+            p: 2,
+          })}
+        >
+          <Box component={AlertTriangle} aria-hidden sx={{ mt: 0.25, width: 16, height: 16, flexShrink: 0, color: 'error.main' }} />
+          <Typography sx={{ fontSize: 14, color: 'error.dark' }}>{error}</Typography>
+        </Box>
+      ) : null}
 
-        {tripGenDisabled && disabledReason ? (
-          <Box
-            role="status"
-            sx={(t) => ({
-              mx: 'auto',
-              mb: 3,
-              maxWidth: 768,
-              borderRadius: 1.5,
-              border: '1px solid',
-              borderColor: alpha(t.palette.warning.main, 0.3),
-              bgcolor: alpha(t.palette.warning.main, 0.1),
-              p: 2,
-              fontSize: 14,
-              color: t.palette.warning.dark,
-            })}
-          >
-            {disabledReason}
-          </Box>
-        ) : null}
+      {tripGenDisabled && disabledReason ? (
+        <Box
+          role="status"
+          sx={(t) => ({
+            mb: 3,
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: alpha(t.palette.warning.main, 0.3),
+            bgcolor: alpha(t.palette.warning.main, 0.08),
+            p: 2,
+            fontSize: 14,
+            color: t.palette.warning.dark,
+          })}
+        >
+          {disabledReason}
+        </Box>
+      ) : null}
 
+      {/* Balanced 2-column planning studio on desktop: composer left, instant-fill
+          inspiration rail right so popular destinations appear above the fold. */}
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: 'minmax(0, 1fr)',
+            lg: 'minmax(0, 1.12fr) minmax(360px, 0.88fr)',
+          },
+          gap: { xs: 5, lg: 5 },
+          alignItems: 'start',
+        }}
+      >
         <Box
           ref={formRef}
           sx={{
+            minWidth: 0,
             scrollMarginTop: '32px',
             ...(tripGenDisabled && { pointerEvents: 'none', opacity: 0.6 }),
           }}
@@ -268,17 +278,75 @@ function TripPageInner() {
             prefillNonce={prefillNonce}
           />
         </Box>
-      </Box>
 
-      <Box component="section" aria-labelledby="popular-trips" sx={{ mt: { xs: 5, sm: 6 } }}>
-        <SectionHeader
-          id="popular-trips"
-          eyebrow="Popular trips"
-          title="Or start from a ready-made trip"
-          size="md"
-          sx={{ mb: 2 }}
-        />
-        <PopularCitiesRow onSelect={handlePrefill} />
+        <Box
+          component="aside"
+          aria-labelledby="popular-trips"
+          sx={{
+            minWidth: 0,
+            position: { lg: 'sticky' },
+            top: { lg: NAV_HEIGHT + 24 },
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2.5,
+          }}
+        >
+          {/* Reassurance strip explaining what Periplo generates */}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+              gap: 1.5,
+              p: 2,
+              borderRadius: 2,
+              border: '1px solid',
+              borderColor: 'divider',
+              bgcolor: 'background.paper',
+            }}
+          >
+            {[
+              { icon: Sparkles, label: 'Day-by-day', sub: 'Paced by vibe' },
+              { icon: Map, label: 'Routed map', sub: 'Real transit' },
+              { icon: SlidersHorizontal, label: 'Editable', sub: 'Swap or chat' },
+            ].map(({ icon: Icon, label, sub }) => (
+              <Box key={label} sx={{ display: 'flex', flexDirection: 'column', gap: 0.375 }}>
+                <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.625, color: 'primary.main' }}>
+                  <Icon size={14} aria-hidden />
+                  <Typography component="span" sx={{ ...textScale.meta, fontWeight: 600, color: 'text.primary' }}>
+                    {label}
+                  </Typography>
+                </Box>
+                <Typography sx={{ fontSize: 11.5, color: 'text.secondary', lineHeight: 1.3 }}>
+                  {sub}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+
+          <Box>
+            <Eyebrow>Popular trips</Eyebrow>
+            <Typography
+              id="popular-trips"
+              component="h2"
+              sx={{
+                fontFamily: fontDisplay,
+                fontSize: { xs: '1.5rem', sm: '1.75rem' },
+                fontWeight: 500,
+                lineHeight: 1.15,
+                letterSpacing: '-0.02em',
+                color: 'text.primary',
+                mt: 0.5,
+                mb: 0.5,
+              }}
+            >
+              Or start from a ready-made trip
+            </Typography>
+            <Typography sx={{ ...textScale.support, color: 'text.secondary', mb: 2 }}>
+              Click any city to prefill dates and duration instantly.
+            </Typography>
+            <PopularCitiesRow onSelect={handlePrefill} columns={2} />
+          </Box>
+        </Box>
       </Box>
 
       {phase === 'awaiting_clarification' && clarificationQuestion ? (

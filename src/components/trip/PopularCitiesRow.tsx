@@ -47,13 +47,15 @@ export interface PopularDestinationSelection {
 
 interface Props {
   onSelect: (dest: PopularDestinationSelection) => void;
+  /** Desktop column count (defaults to 3; pass 2 when placed in a sidebar rail). */
+  columns?: 2 | 3;
 }
 
 /**
  * Editorial photo cards for one-click trip presets. Uses crisp below-photo
  * captions so titles, taglines, and dates stay effortlessly scannable.
  */
-export function PopularCitiesRow({ onSelect }: Props) {
+export function PopularCitiesRow({ onSelect, columns = 3 }: Props) {
   if (FEATURED_DESTINATIONS.length === 0) return null;
   const startDate = isoDateOffset(7);
 
@@ -66,8 +68,10 @@ export function PopularCitiesRow({ onSelect }: Props) {
         m: 0,
         p: 0,
         display: { xs: 'flex', md: 'grid' },
-        gridTemplateColumns: { md: 'repeat(3, minmax(0, 1fr))' },
-        gap: 2,
+        gridTemplateColumns: {
+          md: columns === 2 ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
+        },
+        gap: columns === 2 ? 1.5 : 2,
         overflowX: { xs: 'auto', md: 'visible' },
         scrollSnapType: { xs: 'x mandatory', md: 'none' },
         scrollbarWidth: 'none',

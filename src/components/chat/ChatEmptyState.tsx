@@ -2,7 +2,7 @@
 
 import Box from '@mui/material/Box';
 import { alpha } from '@mui/material/styles';
-import { CloudSun, Compass, Route, Sparkles, Stethoscope, Utensils, Wallet, Wand2, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, CloudSun, Compass, Route, Sparkles, Stethoscope, Utensils, Wallet, Wand2, type LucideIcon } from 'lucide-react';
 import { useActiveTrip } from '@/contexts';
 import { useTripDetail } from '@/hooks/useTripDetail';
 import { useTripInsights } from '@/hooks/useTripInsights';
@@ -192,13 +192,29 @@ export function ChatEmptyState({ tripId, city, place, onPick, disabled }: Props)
                 >
                   <Icon size={18} aria-hidden />
                 </Box>
-                <Box component="span" sx={{ minWidth: 0 }}>
+                <Box component="span" sx={{ minWidth: 0, flex: 1 }}>
                   <Box component="span" sx={{ display: 'block', fontSize: 14, fontWeight: 600 }}>
                     {c.title}
                   </Box>
                   <Box component="span" sx={{ display: 'block', fontSize: 13, color: 'text.secondary' }}>
                     {c.body}
                   </Box>
+                </Box>
+                <Box
+                  component="span"
+                  aria-hidden
+                  sx={{
+                    display: 'inline-flex',
+                    flexShrink: 0,
+                    color: 'text.disabled',
+                    transition: 'transform 150ms, color 150ms',
+                    'button:hover &': {
+                      color: 'primary.main',
+                      transform: 'translate(2px, -2px)',
+                    },
+                  }}
+                >
+                  <ArrowUpRight size={15} />
                 </Box>
               </Box>
             </Box>

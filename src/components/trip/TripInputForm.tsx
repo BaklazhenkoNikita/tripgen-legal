@@ -475,7 +475,35 @@ export function TripInputForm({
         </Box>
       ) : null}
 
-      <Autocomplete<DestinationListItem, false, false, true>
+      {/* Stage 1: Essentials — Where & when grouped inside a warm inset well */}
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+          p: { xs: 2, sm: 2.5 },
+          borderRadius: 2.5,
+          border: '1px solid',
+          borderColor: 'divider',
+          bgcolor: (t: Theme) =>
+            t.palette.mode === 'dark'
+              ? alpha(t.palette.background.elevated, 0.55)
+              : alpha(t.palette.background.elevated, 0.45),
+        }}
+      >
+        <Typography
+          sx={{
+            fontSize: '0.7rem',
+            fontWeight: 700,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color: 'text.secondary',
+          }}
+        >
+          1 · Where &amp; when
+        </Typography>
+
+        <Autocomplete<DestinationListItem, false, false, true>
         freeSolo
         fullWidth
         autoHighlight
@@ -592,8 +620,20 @@ export function TripInputForm({
           ))}
         </TextField>
       </Box>
+      </Box>
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+        <Typography
+          sx={{
+            fontSize: '0.7rem',
+            fontWeight: 700,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color: 'text.secondary',
+          }}
+        >
+          2 · Tailor your trip
+        </Typography>
         <SectionHeading icon={<Heart size={14} aria-hidden />}>Interests</SectionHeading>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           {(showAllInterests ? ACTIVITY_TYPES : ACTIVITY_TYPES.slice(0, INTERESTS_VISIBLE_BY_DEFAULT)).map((t) => {

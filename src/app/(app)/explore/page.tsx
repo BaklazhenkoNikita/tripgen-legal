@@ -4,7 +4,10 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, ChevronUp, MapPinned, Sparkles } from 'lucide-react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
+import { fontDisplay } from '@/theme/standards';
+import { Eyebrow } from '@/components/layout/Eyebrow';
 import { destinations } from '@/data/destinations';
 import { useCity } from '@/contexts';
 import { useHomeFeed, type FeedItem, type HomeFeedResponse } from '@/hooks/useHomeFeed';
@@ -43,23 +46,55 @@ export default function DestinationsPage() {
           component="section"
           aria-labelledby="active-city-heading"
           sx={{
-            pt: { xs: 2, md: 3 },
+            pt: { xs: 1, md: 1.5 },
             pb: { xs: 6, md: 8 },
           }}
         >
-          <SectionHeader
-            id="active-city-heading"
-            eyebrow="City picks"
-            eyebrowIcon={Sparkles}
-            title={`What to do in ${activeCity}`}
-            description="A live reference board for the city: places, activities, food, events, and tours surfaced before you commit to a full trip plan."
-            action={
-              <Button asChild variant="ghost" size="sm" iconRight={<ArrowRight size={16} aria-hidden />}>
-                <Link href={`/explore/${destinationSlug(activeCity)}`}>Open full {activeCity} guide</Link>
+          {/* Compact editorial bar — eliminates redundant second hero description
+              so city photography rows surface immediately above the fold. */}
+          <Box
+            sx={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              gap: 2,
+              pb: 2.5,
+              mb: { xs: 3, md: 3.5 },
+              borderBottom: '1px solid',
+              borderColor: 'divider',
+            }}
+          >
+            <Box>
+              <Eyebrow icon={Sparkles}>City picks</Eyebrow>
+              <Typography
+                id="active-city-heading"
+                component="h2"
+                sx={{
+                  fontFamily: fontDisplay,
+                  fontSize: { xs: '1.65rem', sm: '2rem' },
+                  fontWeight: 500,
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.02em',
+                  color: 'text.primary',
+                  mt: 0.5,
+                  m: 0,
+                }}
+              >
+                Explore {activeCity}
+              </Typography>
+            </Box>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
+              <Button asChild variant="outline" size="sm" iconLeft={<Sparkles size={14} aria-hidden />}>
+                <Link href={`/trip?new=1&destination=${encodeURIComponent(activeCity)}`}>
+                  Plan a {activeCity} trip
+                </Link>
               </Button>
-            }
-            sx={{ mb: { xs: 3, md: 4 } }}
-          />
+              <Button asChild variant="ghost" size="sm" iconRight={<ArrowRight size={15} aria-hidden />}>
+                <Link href={`/explore/${destinationSlug(activeCity)}`}>Full guide</Link>
+              </Button>
+            </Box>
+          </Box>
 
           <Stack spacing={{ xs: 4, md: 5 }}>
             <FeedRow

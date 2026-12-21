@@ -30,7 +30,7 @@ import { Eyebrow } from '@/components/layout/Eyebrow';
 import { ConditionIcon } from '@/components/destinations/weatherIcon';
 import { formatDayDate } from '@/lib/date';
 import { formatTemps, type DayWeather } from '@/hooks/useTripWeather';
-import { textScale } from '@/theme/standards';
+import { fontDisplay, textScale } from '@/theme/standards';
 import {
   bucketDayActivities,
   TIME_BUCKET_LABELS,
@@ -39,10 +39,10 @@ import {
 import { getLatLng } from '@/lib/geo/coords';
 import { estimateTransit } from '@/lib/geo/transitEstimate';
 
-/** Full-width divider for a time-of-day group inside the day grid. */
+/** Full-width divider for a time-of-day group inside the chronological rail. */
 function BucketHeader({ bucket }: { bucket: TimeBucket }) {
   return (
-    <Box sx={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 1.5, mt: 1 }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pt: 1.5, pb: 1 }}>
       <Eyebrow tone="neutral" component="h3" sx={{ whiteSpace: 'nowrap' }}>
         {TIME_BUCKET_LABELS[bucket]}
       </Eyebrow>
@@ -53,14 +53,12 @@ function BucketHeader({ bucket }: { bucket: TimeBucket }) {
 
 /** Day / Dining picks heading style (shared with EditableTripView). */
 export const DAY_TITLE_SX = {
-  fontSize: '1.5rem',
-  fontWeight: 700,
-  lineHeight: 1.25,
-  letterSpacing: '-0.01em',
+  fontFamily: fontDisplay,
+  fontSize: '1.75rem',
+  fontWeight: 500,
+  lineHeight: 1.15,
+  letterSpacing: '-0.02em',
 } as const;
-
-/** Stop cards size to the column, not the viewport: 2-up when there's room. */
-const STOP_GRID_COLUMNS = 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))';
 
 interface Props {
   day: DayPlan;
@@ -150,9 +148,23 @@ export function DragDropDay({
         }}
       >
         <Box sx={{ minWidth: 0 }}>
-          <Typography component="h2" sx={{ ...DAY_TITLE_SX, color: 'text.primary', m: 0 }}>
-            Day {dayNumber}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: 1.25 }}>
+            <Typography component="h2" sx={{ ...DAY_TITLE_SX, color: 'text.primary', m: 0 }}>
+              Day {dayNumber}
+            </Typography>
+            <Typography
+              component="span"
+              sx={{
+                ...textScale.meta,
+                fontWeight: 500,
+                fontVariantNumeric: 'tabular-nums',
+                color: 'text.secondary',
+              }}
+            >
+              {activities.length} {activities.length === 1 ? 'stop' : 'stops'}
+              {totalTravelMin > 0 ? ` · ~${totalTravelMin} min transit` : ''}
+            </Typography>
+          </Box>
           {subtitleParts.length > 0 || temps ? (
             <Typography
               component="div"
@@ -171,7 +183,7 @@ export function DragDropDay({
                 <Box
                   component="span"
                   title={weather?.conditionText}
-                  sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
+                  sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, fontVariantNumeric: 'tabular-nums' }}
                 >
                   {subtitleParts.length > 0 ? <span aria-hidden>·</span> : null}
                   <ConditionIcon code={weather?.conditionText} size={15} />
@@ -280,9 +292,8 @@ export function DragDropDay({
       {readOnly ? (
         <Box
           sx={{
-            display: 'grid',
-            gap: 2,
-            gridTemplateColumns: STOP_GRID_COLUMNS,
+            display: 'flex',
+            flexDirection: 'column',
             minHeight: 80,
           }}
         >
@@ -297,6 +308,7 @@ export function DragDropDay({
                   onClick={() => onActivityClick?.(activity)}
                   stopNumber={index + 1}
                   travelToNext={travelToNext(index)}
+                  hasNext={index < activities.length - 1}
                   highlighted={hoveredActivityId === activity.id}
                   onHoverChange={onActivityHover}
                   readOnly
@@ -306,7 +318,6 @@ export function DragDropDay({
           ) : (
             <Box
               sx={{
-                gridColumn: '1 / -1',
                 py: 4,
                 textAlign: 'center',
                 fontSize: 13,
@@ -327,9 +338,8 @@ export function DragDropDay({
             ref={provided.innerRef}
             {...provided.droppableProps}
             sx={{
-              display: 'grid',
-              gap: 2,
-              gridTemplateColumns: STOP_GRID_COLUMNS,
+              display: 'flex',
+              flexDirection: 'column',
               minHeight: 80,
               borderRadius: 2,
               p: snapshot.isDraggingOver ? 1 : 0,
@@ -350,6 +360,7 @@ export function DragDropDay({
                   photoMap={photoMap}
                   stopNumber={index + 1}
                   travelToNext={travelToNext(index)}
+                  hasNext={index < activities.length - 1}
                   highlighted={hoveredActivityId === activity.id}
                   onHoverChange={onActivityHover}
                   onDelete={
@@ -368,12 +379,14 @@ export function DragDropDay({
                 onClick={() => onAddActivity(dayNumber)}
                 aria-label={`Add activity to day ${dayNumber}`}
                 sx={{
+                  mt: activities.length > 0 ? 1.5 : 0,
+                  ml: activities.length > 0 ? { xs: 0, sm: '42px' } : 0,
                   display: 'flex',
-                  flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: 1,
-                  minHeight: activities.length === 0 ? 140 : 190,
+                  gap: 1.25,
+                  minHeight: 54,
+                  px: 2.5,
                   borderRadius: 2,
                   border: '1.5px dashed',
                   borderColor: 'divider',
@@ -393,24 +406,23 @@ export function DragDropDay({
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    height: 36,
-                    width: 36,
+                    height: 26,
+                    width: 26,
                     borderRadius: '50%',
                     bgcolor: (t: Theme) => alpha(t.palette.primary.main, 0.1),
                     color: 'primary.main',
                   }}
                 >
-                  <Plus size={20} aria-hidden />
+                  <Plus size={15} aria-hidden />
                 </Box>
-                <Typography sx={{ fontSize: 13, fontWeight: 500 }}>
-                  Add activity
+                <Typography sx={{ fontSize: 13.5, fontWeight: 600 }}>
+                  Add a stop to Day {dayNumber}
                 </Typography>
               </ButtonBase>
             ) : null}
             {!onAddActivity && activities.length === 0 && !snapshot.isDraggingOver && (
               <Box
                 sx={{
-                  gridColumn: '1 / -1',
                   py: 4,
                   textAlign: 'center',
                   fontSize: 13,

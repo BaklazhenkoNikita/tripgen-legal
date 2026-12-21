@@ -348,13 +348,13 @@ export function EditableTripView({
       <Box
         sx={{
           display: 'grid',
-          gap: 3,
-          mt: 1,
+          gap: { xs: 3, lg: 4 },
+          mt: 1.5,
           gridTemplateColumns: {
             xs: 'minmax(0, 1fr)',
-            md: 'minmax(0, 1fr) 400px',
-            lg: 'minmax(0, 1fr) 480px',
-            xl: 'minmax(0, 1fr) 560px',
+            md: 'minmax(0, 1.12fr) minmax(360px, 0.88fr)',
+            lg: 'minmax(0, 1.08fr) minmax(440px, 0.92fr)',
+            xl: 'minmax(0, 1.05fr) minmax(520px, 0.95fr)',
           },
         }}
       >
