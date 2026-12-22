@@ -74,6 +74,8 @@ export interface TravelActivity {
   time_of_visit?: string;
   best_time_to_visit?: string[];
   working_hours?: string;
+  /** Weekdays it is always closed on, 0 = Monday. Absent when unknown. */
+  closed_weekdays?: number[];
   notes?: string;
   tips?: string;
   location_name?: string;
@@ -119,6 +121,8 @@ export interface Restaurant {
   price_range?: string;
   atmosphere?: string;
   working_hours?: string;
+  /** Weekdays it is always closed on, 0 = Monday. Absent when unknown. */
+  closed_weekdays?: number[];
   signature_dishes?: string[];
   dietary_options?: string[];
   reservation_required?: boolean;
@@ -149,7 +153,11 @@ export interface DestinationInfo {
   culture?: string;
   attractions?: string[];
   interesting_facts?: string[];
-  bestTimeToVisit?: string;
+  best_time_to_visit?: string;
+  getting_around?: string;
+  daily_budget?: string;
+  book_ahead_tips?: string[];
+  neighborhoods?: Array<{ name: string; vibe?: string }>;
   currency?: string;
   language?: string;
   timezone?: string;

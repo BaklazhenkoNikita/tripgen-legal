@@ -29,6 +29,7 @@ import {
 import { Eyebrow } from '@/components/layout/Eyebrow';
 import { ConditionIcon } from '@/components/destinations/weatherIcon';
 import { formatDayDate } from '@/lib/date';
+import { closedOnDate, closedStopsWarning } from '@/lib/closingDays';
 import { formatTemps, type DayWeather } from '@/hooks/useTripWeather';
 import { fontDisplay, textScale } from '@/theme/standards';
 import {
@@ -128,6 +129,9 @@ export function DragDropDay({
   // so the plan stays realistic. Amber, non-blocking.
   const totalTravelMin = estimates.reduce((sum, e) => sum + (e?.durationMinutes ?? 0), 0);
   const warnings: string[] = [];
+  // Read from the day's date, so it follows a stop that is dragged to another day.
+  const closed = closedStopsWarning(activities, day.date);
+  if (closed) warnings.push(closed);
   if (activities.length >= 7) {
     warnings.push(`Packed day — ${activities.length} stops. Consider moving a couple to another day.`);
   }
@@ -310,6 +314,7 @@ export function DragDropDay({
                   travelToNext={travelToNext(index)}
                   hasNext={index < activities.length - 1}
                   highlighted={hoveredActivityId === activity.id}
+                  closedOn={closedOnDate(activity.closed_weekdays, day.date)}
                   onHoverChange={onActivityHover}
                   readOnly
                 />
@@ -362,6 +367,7 @@ export function DragDropDay({
                   travelToNext={travelToNext(index)}
                   hasNext={index < activities.length - 1}
                   highlighted={hoveredActivityId === activity.id}
+                  closedOn={closedOnDate(activity.closed_weekdays, day.date)}
                   onHoverChange={onActivityHover}
                   onDelete={
                     onDeleteActivity

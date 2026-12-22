@@ -55,6 +55,7 @@ export function feedItemToTravelActivity(feedItem: FeedItem): TravelActivity | n
     working_hours: pickString(
       (inner as Record<string, unknown>).working_hours as unknown,
     ),
+    closed_weekdays: inner.closed_weekdays,
     coordinates: extractCoordinates(inner),
     latitude: pickCoord(inner.coordinates?.lat, inner.coordinates?.latitude),
     longitude: pickCoord(inner.coordinates?.lng, inner.coordinates?.longitude),

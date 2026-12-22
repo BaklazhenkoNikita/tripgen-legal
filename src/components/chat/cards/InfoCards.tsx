@@ -437,7 +437,7 @@ export function SourcesCard({ sources }: { sources: SourceItem[] }) {
           <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {s.domain || hostOf(s.url)}
           </Box>
-          <Box component="span" sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+          <Box component="span" sx={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
             {s.title ? `: ${s.title}` : ''} (opens in a new tab)
           </Box>
         </Box>
@@ -499,7 +499,7 @@ export function BookingLinksCard({ destination, items }: { destination?: string;
                 ) : null}
               </Box>
               <ExternalLink size={14} aria-hidden />
-              <Box component="span" sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+              <Box component="span" sx={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
                 (opens in a new tab)
               </Box>
             </Box>

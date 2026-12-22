@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { alpha, type Theme } from '@mui/material/styles';
-import { Clock, Footprints, GripVertical, Sparkles, Star, X } from 'lucide-react';
+import { CalendarX2, Clock, Footprints, GripVertical, Sparkles, Star, X } from 'lucide-react';
 import { Draggable, type DraggableProvided } from '@hello-pangea/dnd';
 import type { TravelActivity } from '@/types';
 import { getActivityImageUrl } from '@/hooks/useActivityPhotos';
@@ -29,6 +29,8 @@ interface Props {
   travelToNext?: string | null;
   /** True when another stop follows in the same day (draws the timeline line). */
   hasNext?: boolean;
+  /** The weekday's name when the stop is closed on the day it is planned for. */
+  closedOn?: string | null;
   /** Highlighted because its map pin is hovered (bidirectional sync). */
   highlighted?: boolean;
   /** Fires this card's activity id on hover (null on leave) to highlight its pin. */
@@ -45,6 +47,7 @@ export function ActivityDragItem({
   stopNumber,
   travelToNext,
   hasNext = false,
+  closedOn = null,
   highlighted = false,
   onHoverChange,
 }: Props) {
@@ -241,12 +244,17 @@ export function ActivityDragItem({
                   m: 0,
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
+                  whiteSpace: { xs: 'normal', sm: 'nowrap' },
                 }}
               >
                 {activity.name}
               </Typography>
               <Box sx={{ display: 'flex', flexShrink: 0, alignItems: 'center', gap: 0.75 }}>
+                {closedOn ? (
+                  <Badge tone="warning" size="sm" iconLeft={<CalendarX2 size={11} aria-hidden />}>
+                    Closed {closedOn}s
+                  </Badge>
+                ) : null}
                 {activity.must_see ? (
                   <Badge tone="warning" size="sm" iconLeft={<Sparkles size={11} />}>
                     Must

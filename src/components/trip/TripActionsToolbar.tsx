@@ -50,7 +50,7 @@ export function TripActionsToolbar({
 
   return (
     <>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexShrink: 0, flexWrap: 'wrap' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexShrink: 0, flexWrap: 'wrap', maxWidth: '100%' }}>
         <Tooltip content="Reorder stops across all days to cut travel time · 1 credit">
           <Button
             variant="outline"

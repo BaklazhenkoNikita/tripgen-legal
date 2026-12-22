@@ -28,6 +28,8 @@ export interface FeedItem {
     venue?: { name: string; address?: string };
     booking_url?: string;
     rating?: number;
+    /** Weekdays it is always closed on, 0 = Monday. Absent when unknown. */
+    closed_weekdays?: number[];
     [key: string]: unknown;
   };
   score: number;

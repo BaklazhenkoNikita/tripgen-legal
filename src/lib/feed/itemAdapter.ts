@@ -10,6 +10,8 @@
  */
 
 import type { FeedItem } from '@/hooks/useHomeFeed';
+import { displayPlaceName } from '@/lib/cities/normalizeCity';
+import { closedDaysLabel } from '@/lib/closingDays';
 import { getLatLng, type LatLng } from '@/lib/geo/coords';
 import { cardId } from '@/components/home/FeedCard';
 import type { EntityType } from '@/types/shortlist';
@@ -30,6 +32,8 @@ export interface NormalizedFeedDetail {
   duration: string | null;
   cost: string | null;
   workingHours: string | null;
+  /** "Closed Mondays", when the backend is sure. */
+  closedDays: string | null;
   rating: number | null;
   reviewCount: number | null;
   eventDate: string | null;
@@ -75,7 +79,7 @@ export function normalizeFeedItem(feedItem: FeedItem): NormalizedFeedDetail {
     description:
       pickString(inner.description, inner.short_description) ?? null,
     city: pickString(inner.city) ?? null,
-    country: pickString(inner.country) ?? null,
+    country: displayPlaceName(pickString(inner.country)) || null,
     address: pickString(inner.address, (inner.venue as { address?: string } | undefined)?.address) ?? null,
     images: extractImages(inner),
     coords: getLatLng(inner),
@@ -85,6 +89,7 @@ export function normalizeFeedItem(feedItem: FeedItem): NormalizedFeedDetail {
     duration: pickString(inner.duration) ?? null,
     cost: pickString(inner.cost, inner.price_range) ?? null,
     workingHours: pickString(inner.working_hours) ?? null,
+    closedDays: closedDaysLabel(inner.closed_weekdays as number[] | undefined),
     rating: pickNumber(inner.rating),
     reviewCount: pickNumber(inner.review_count),
     eventDate: pickString(inner.event_datetime) ?? null,
@@ -113,7 +118,7 @@ function deriveSubtitle(feedItem: FeedItem): string | null {
   if (feedItem.entity_type === 'viator') {
     return pickString(inner.short_description) ?? null;
   }
-  return pickString(inner.country) ?? null;
+  return displayPlaceName(pickString(inner.country)) || null;
 }
 
 function extractImages(inner: FeedItem['item']): string[] {

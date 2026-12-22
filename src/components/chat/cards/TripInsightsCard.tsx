@@ -40,7 +40,7 @@ export function TripInsightsList({
             </Box>
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Box component="p" sx={{ m: 0, fontSize: 14, fontWeight: 600 }}>
-                {ins.day_number ? `Day ${ins.day_number}: ` : ''}
+                {ins.day_number && !/^day \d/i.test(ins.title) ? `Day ${ins.day_number}: ` : ''}
                 {ins.title}
               </Box>
               {ins.detail ? (

@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import {
   Calendar,
   CalendarClock,
+  CalendarX2,
   Clock,
   ExternalLink,
   Heart,
@@ -242,6 +243,9 @@ export function PlaceDetailContent({ detail, city, layout = 'drawer', onAsk }: P
           ) : null}
           {detail.workingHours ? (
             <Chip icon={<CalendarClock size={14} />} label={detail.workingHours} />
+          ) : null}
+          {detail.closedDays && !/closed/i.test(detail.workingHours ?? '') ? (
+            <Chip icon={<CalendarX2 size={14} />} label={detail.closedDays} tone="warning" />
           ) : null}
           {detail.rating !== null ? (
             <Chip

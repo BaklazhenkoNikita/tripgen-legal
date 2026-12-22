@@ -1,20 +1,23 @@
 'use client';
 
-import { useCallback, useId, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Map as MapIcon, Loader2 } from 'lucide-react';
 import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import { Button } from '@/components/ui/Button';
 import { tgShadow } from '@/theme/shadows';
+import { textScale } from '@/theme/standards';
 import { useHomeFeed, type FeedItem } from '@/hooks/useHomeFeed';
 import { useViatorFeed } from '@/hooks/useViatorFeed';
 import { useDestinationInfo } from '@/hooks/useDestinationInfo';
 import { useCategoryCounts } from '@/hooks/useCategoryCounts';
 import { useBrowseFeed, type BrowseEntityType } from '@/hooks/useBrowseFeed';
+import { useCitySearch } from '@/hooks/useCitySearch';
 import { CategoryChips } from '@/components/home/CategoryChips';
 import { FeedRow } from '@/components/home/FeedRow';
 import { ViatorRow } from '@/components/home/ViatorRow';
@@ -23,13 +26,16 @@ import { MapSheet } from '@/components/home/MapSheet';
 import { cardId } from '@/components/home/FeedCard';
 import { getLatLng } from '@/lib/geo/coords';
 import { destinationSlug } from '@/lib/destinationSlug';
+import { cityNamed, citySearchHref } from '@/lib/nav/citySearch';
 import { placeSlugWithId } from '@/lib/placeSlug';
 import { extractThematicEntries } from '@/lib/categoryMeta';
 import type { MapPinData } from '@/components/map/Map';
 import { FeedItemDrawer } from '@/components/explore/FeedItemDrawer';
+import { PlaceSearchBox } from '@/components/explore/PlaceSearchBox';
 import { DestinationHero } from './DestinationHero';
 import { CityOverviewIntro, CityOverviewDetails } from './CityOverview';
 import { WeatherForecastStrip } from './WeatherForecastStrip';
+import { CitySearchResults } from './CitySearchResults';
 import { FilteredCategoryView } from './FilteredCategoryView';
 import { InterestGrid } from './InterestGrid';
 
@@ -39,17 +45,30 @@ const breadcrumbLinkSx = {
   '&:hover': { color: 'text.primary' },
 };
 
+const SEARCH_IDEAS = ['Rainy day', 'With kids', 'Rooftop bar', 'Live music', 'Sunset'];
+
 interface Props {
   city: string;
 }
 
-/** Live destination view with two clean modes:
+/** Reports `?q=` / `?category=` so searches can be linked to and the back button
+ *  works. In its own Suspense boundary, so the page itself stays static. */
+function UrlFilter({ onChange }: { onChange: (q: string | null, category: string | null) => void }) {
+  const params = useSearchParams();
+  const q = params.get('q')?.trim() || null;
+  const category = params.get('category')?.toLowerCase() || null;
+  useEffect(() => onChange(q, q ? null : category), [q, category, onChange]);
+  return null;
+}
+
+/** Live destination view with three modes:
  *  - Mode 1 (`All`): Editorial city overview — Must See sights, Curated
  *    Experiences, Where to Eat & Drink, Bookable Tours, Happening Now, and a
  *    visual Explore-by-Interest grid.
  *  - Mode 2 (Category selected): Server-backed, paginated FilteredCategoryView
  *    grid with type sub-tabs (All / Places / Experiences / Bookable Tours) and
- *    1:1 synced map pins. */
+ *    1:1 synced map pins.
+ *  - Mode 3 (Search): everything that fits a free-text wish, `?q=` in the URL. */
 export function DestinationView({ city }: Props) {
   const router = useRouter();
   const { data: feed, isLoading } = useHomeFeed(city);
@@ -59,6 +78,7 @@ export function DestinationView({ city }: Props) {
 
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [query, setQuery] = useState<string | null>(null);
   const [activeEntityType, setActiveEntityType] = useState<BrowseEntityType>('all');
   const [openItem, setOpenItem] = useState<FeedItem | null>(null);
   const [mapVisible, setMapVisible] = useState(false);
@@ -66,11 +86,35 @@ export function DestinationView({ city }: Props) {
   const overviewId = useId();
   const filterBarRef = useRef<HTMLDivElement>(null);
 
-  const handleCategoryChange = useCallback((next: string | null) => {
-    setActiveCategory(next);
+  const applyFilter = useCallback((q: string | null, category: string | null) => {
+    setQuery(q);
+    setActiveCategory(category);
     setActiveEntityType('all');
     setActiveItemId(null);
   }, []);
+
+  const showFilter = useCallback(
+    (q: string | null, category: string | null) => {
+      applyFilter(q, category);
+      window.history.pushState(null, '', citySearchHref(city, { q, category }));
+    },
+    [applyFilter, city],
+  );
+
+  const handleCategoryChange = useCallback(
+    (next: string | null) => showFilter(null, next),
+    [showFilter],
+  );
+
+  const handleSearch = useCallback(
+    (text: string) => {
+      const other = cityNamed(text);
+      if (other && other !== city) router.push(`/explore/${destinationSlug(other)}`);
+      else if (other) showFilter(null, null);
+      else showFilter(text, null);
+    },
+    [city, router, showFilter],
+  );
 
   const handleSelectInterest = useCallback(
     (slug: string) => {
@@ -90,6 +134,13 @@ export function DestinationView({ city }: Props) {
     enabled: Boolean(activeCategory),
   });
 
+  // Mode 3: free-text search
+  const search = useCitySearch(city, query);
+  useEffect(() => {
+    // The hero and the guide fill the first screen; show the answer instead.
+    if (query) filterBarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [query]);
+
   const thematicEntries = useMemo(
     () => extractThematicEntries(categoryData),
     [categoryData],
@@ -102,6 +153,7 @@ export function DestinationView({ city }: Props) {
 
   // Items currently represented on screen (drives both Map pins and pin-click lookup)
   const activeMapItems = useMemo<FeedItem[]>(() => {
+    if (query) return search.data?.results.length ? search.data.results : (search.data?.instead ?? []);
     if (activeCategory) return browse.items;
     return [
       ...overview.mustSee,
@@ -110,7 +162,7 @@ export function DestinationView({ city }: Props) {
       ...overview.events,
       ...viatorItems,
     ];
-  }, [activeCategory, browse.items, overview, viatorItems]);
+  }, [query, search.data, activeCategory, browse.items, overview, viatorItems]);
 
   const pins = useMemo<MapPinData[]>(() => extractPins(activeMapItems), [activeMapItems]);
 
@@ -165,6 +217,8 @@ export function DestinationView({ city }: Props) {
       sx={{
         position: 'relative',
         mx: 'auto',
+        // Without it the page shrinks to its narrowest content while data loads.
+        width: '100%',
         maxWidth: 1440,
         px: { xs: 2, sm: 3, lg: 4 },
         pb: 6,
@@ -254,16 +308,63 @@ export function DestinationView({ city }: Props) {
         </Box>
       ) : null}
 
+      <Suspense fallback={null}>
+        <UrlFilter onChange={applyFilter} />
+      </Suspense>
+
+      {/* Above the sticky bar's stacking level, so the suggestions cover it. */}
       <Box
         ref={filterBarRef}
+        sx={{ position: 'relative', zIndex: 11, mt: 4, scrollMarginTop: '5.5rem' }}
+      >
+        <PlaceSearchBox
+          size="page"
+          city={city}
+          query={query}
+          placeholder={`What are you after in ${city}?`}
+          onSearch={handleSearch}
+          onCategory={handleCategoryChange}
+        />
+        {!query ? (
+          <Box
+            sx={{
+              mt: 0.5,
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              columnGap: 2,
+              ...textScale.support,
+              color: 'text.secondary',
+            }}
+          >
+            <span>Try</span>
+            {SEARCH_IDEAS.map((idea) => (
+              <ButtonBase
+                key={idea}
+                onClick={() => handleSearch(idea)}
+                sx={{
+                  minHeight: 44,
+                  font: 'inherit',
+                  fontWeight: 500,
+                  color: 'primary.main',
+                  '&:hover, &:focus-visible': { textDecoration: 'underline', textUnderlineOffset: '3px' },
+                }}
+              >
+                {idea}
+              </ButtonBase>
+            ))}
+          </Box>
+        ) : null}
+      </Box>
+
+      <Box
         sx={{
           position: 'sticky',
           top: '4rem',
           zIndex: 10,
-          scrollMarginTop: '4.5rem',
           mx: { xs: -2, sm: -3 },
           mb: 3,
-          mt: 3,
+          mt: query ? 2 : 1,
           borderBottom: '1px solid',
           borderColor: 'divider',
           bgcolor: (t) =>
@@ -275,7 +376,7 @@ export function DestinationView({ city }: Props) {
       >
         <CategoryChips
           city={city}
-          active={activeCategory}
+          active={query ? '' : activeCategory}
           onChange={handleCategoryChange}
         />
       </Box>
@@ -288,7 +389,17 @@ export function DestinationView({ city }: Props) {
         }}
       >
         <Stack spacing={4.5} sx={{ minWidth: 0 }}>
-          {activeCategory ? (
+          {query ? (
+            <CitySearchResults
+              city={city}
+              query={query}
+              search={search}
+              onClear={() => showFilter(null, null)}
+              activeItemId={activeItemId}
+              onHoverItem={setActiveItemId}
+              onCardClick={setOpenItem}
+            />
+          ) : activeCategory ? (
             <FilteredCategoryView
               city={city}
               category={activeCategory}

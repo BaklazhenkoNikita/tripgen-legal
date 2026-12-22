@@ -42,11 +42,16 @@ interface DetailsProps {
 const INTRO_CLAMP_LINES = 2;
 const INTRO_CLAMP_THRESHOLD = 120;
 
+/** The first clause of a sentence, for a pill: the full text is in the guide. */
+function gist(text: string): string {
+  return text.split(/[:;(]|\.\s|\.$/)[0].trim();
+}
+
 function computeFlags(info: DestinationInfo) {
   const description = info.description?.trim();
-  const hasClimateCard = Boolean(info.climate || info.bestTimeToVisit);
+  const hasClimateCard = Boolean(info.climate || info.best_time_to_visit);
   const hasPractical = Boolean(
-    info.climate || info.currency || info.language || info.timezone || info.bestTimeToVisit,
+    info.climate || info.currency || info.language || info.timezone || info.best_time_to_visit || info.daily_budget,
   );
   const showGrid = hasClimateCard || hasPractical;
   const hasAttractions = Boolean(info.attractions && info.attractions.length > 0);
@@ -55,6 +60,9 @@ function computeFlags(info: DestinationInfo) {
     Boolean(info.history) ||
     Boolean(info.culture) ||
     showGrid ||
+    Boolean(info.getting_around) ||
+    Boolean(info.book_ahead_tips?.length) ||
+    Boolean(info.neighborhoods?.length) ||
     hasAttractions ||
     hasFacts;
   const introNeedsClamp =
@@ -85,14 +93,15 @@ export function CityOverviewIntro({
   if (!flags.description && !flags.hasExtraSections) return null;
 
   const quickFacts = [
-    info.bestTimeToVisit ? { label: 'Best time', value: info.bestTimeToVisit } : null,
+    info.best_time_to_visit ? { label: 'Best time', value: gist(info.best_time_to_visit) } : null,
+    info.daily_budget ? { label: 'Per day', value: gist(info.daily_budget) } : null,
     info.currency ? { label: 'Currency', value: info.currency } : null,
     info.language ? { label: 'Language', value: info.language } : null,
   ].filter((x): x is { label: string; value: string } => Boolean(x));
 
   return (
     <SectionCard fill={fill}>
-      <Box sx={fill ? { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1.5 } : undefined}>
+      <Box sx={fill ? { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1.5, pb: 2 } : undefined}>
         <Eyebrow tone="neutral">City brief</Eyebrow>
         <ClampedText
           body={flags.description ?? `Learn more about ${city}.`}
@@ -134,7 +143,7 @@ export function CityOverviewIntro({
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
-                    maxWidth: 220,
+                    maxWidth: 320,
                   }}
                 >
                   {fact.value}
@@ -204,6 +213,56 @@ export function CityOverviewDetails({
   return (
     <Collapse in={open} timeout="auto" unmountOnExit>
       <Stack id={controlsId} spacing={2.5}>
+        {info.neighborhoods?.length ? (
+          <SectionCard>
+            <SectionTitle>Neighbourhoods</SectionTitle>
+            <Box
+              component="dl"
+              sx={{
+                m: 0,
+                display: 'grid',
+                gap: 2,
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' },
+              }}
+            >
+              {info.neighborhoods.map((area) => (
+                <Box key={area.name}>
+                  <Box component="dt" sx={{ ...textScale.label, color: 'text.primary' }}>{area.name}</Box>
+                  {area.vibe ? (
+                    <Box component="dd" sx={{ ...textScale.support, m: 0, color: 'text.secondary' }}>{area.vibe}</Box>
+                  ) : null}
+                </Box>
+              ))}
+            </Box>
+          </SectionCard>
+        ) : null}
+
+        {info.getting_around || info.book_ahead_tips?.length ? (
+          <Box
+            sx={{
+              display: 'grid',
+              gap: 2,
+              gridTemplateColumns: {
+                xs: '1fr',
+                md: info.getting_around && info.book_ahead_tips?.length ? '1fr 1fr' : '1fr',
+              },
+            }}
+          >
+            {info.getting_around ? (
+              <SectionCard>
+                <SectionTitle>Getting around</SectionTitle>
+                <BodyText>{info.getting_around.trim()}</BodyText>
+              </SectionCard>
+            ) : null}
+            {info.book_ahead_tips?.length ? (
+              <SectionCard>
+                <SectionTitle>Book ahead</SectionTitle>
+                <BulletList items={info.book_ahead_tips} />
+              </SectionCard>
+            ) : null}
+          </Box>
+        ) : null}
+
         {info.history ? (
           <SectionCard>
             <SectionTitle>History</SectionTitle>
@@ -230,7 +289,7 @@ export function CityOverviewDetails({
               <SectionCard>
                 <SectionTitle>Climate &amp; best time</SectionTitle>
                 {info.climate ? <BodyText>{info.climate.trim()}</BodyText> : null}
-                {info.bestTimeToVisit ? (
+                {info.best_time_to_visit ? (
                   <Typography
                     sx={{
                       mt: info.climate ? 1.25 : 0,
@@ -245,7 +304,7 @@ export function CityOverviewDetails({
                     >
                       Best time to visit:{' '}
                     </Box>
-                    {info.bestTimeToVisit}
+                    {info.best_time_to_visit}
                   </Typography>
                 ) : null}
               </SectionCard>
@@ -255,6 +314,9 @@ export function CityOverviewDetails({
               <SectionCard>
                 <SectionLabel>Practical info</SectionLabel>
                 <Stack spacing={1.25} sx={{ mt: 1.25 }}>
+                  {info.daily_budget ? (
+                    <PracticalRow label="Per day" value={info.daily_budget} />
+                  ) : null}
                   {info.currency ? (
                     <PracticalRow label="Currency" value={info.currency} />
                   ) : null}
@@ -267,8 +329,8 @@ export function CityOverviewDetails({
                   {!flags.hasClimateCard && info.climate ? (
                     <PracticalRow label="Climate" value={info.climate} />
                   ) : null}
-                  {!flags.hasClimateCard && info.bestTimeToVisit ? (
-                    <PracticalRow label="Best time" value={info.bestTimeToVisit} />
+                  {!flags.hasClimateCard && info.best_time_to_visit ? (
+                    <PracticalRow label="Best time" value={info.best_time_to_visit} />
                   ) : null}
                 </Stack>
               </SectionCard>

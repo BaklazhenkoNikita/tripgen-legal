@@ -412,7 +412,7 @@ export function ChatConversation({ chatId, embed = false, context: propContext }
           <Box
             role="status"
             aria-live="polite"
-            sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}
+            sx={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}
           >
             {busy ? 'Assistant is responding' : hasTurns ? 'Response ready' : ''}
           </Box>

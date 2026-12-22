@@ -44,6 +44,7 @@ export const queryKeys = {
   search: {
     suggest: (query: string, city?: string) =>
       ['search', 'suggest', query, city ?? ''] as const,
+    city: (city: string, query: string) => ['search', 'city', city, query] as const,
   },
   chats: {
     all: ['chats'] as const,

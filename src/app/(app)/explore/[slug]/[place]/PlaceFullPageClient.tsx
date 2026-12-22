@@ -132,6 +132,7 @@ function activityToFeedItem(activity: TravelActivity): FeedItem {
       duration: activity.duration,
       cost: activity.cost,
       working_hours: activity.working_hours,
+      closed_weekdays: activity.closed_weekdays,
       rating: activity.rating,
       vibe_tags: activity.vibe_tags,
       secondary_tags: activity.secondary_tags,

@@ -59,6 +59,8 @@ export interface SearchResultItem {
     duration?: string;
     cost?: string;
     working_hours?: string;
+    /** Weekdays it is always closed on, 0 = Monday. Absent when unknown. */
+    closed_weekdays?: number[];
     tips?: string;
     coordinates?: { lat: number; lng: number };
     rating?: number;
@@ -87,6 +89,12 @@ export interface SearchResponse {
   query: string;
   total: number;
   matched_category?: string | null;
+  /** How many places fit in all, not only the ones returned. */
+  total_matches?: number;
+  /** What to tell the user when the answer is not exactly what they asked for. */
+  notice?: string | null;
+  /** Related places, only when nothing fits. Never show them as matches. */
+  instead?: SearchResultItem[];
 }
 
 export interface CategorySuggestion {
@@ -95,14 +103,10 @@ export interface CategorySuggestion {
   count: number;
 }
 
-export interface ItemSuggestion {
-  _id: string;
+/** A place offered while typing, with enough to open it without another request. */
+export interface ItemSuggestion extends Omit<SearchResultItem['item'], 'name'> {
   name: string;
-  entity_type: 'exploration' | 'activity' | 'viator';
-  primary_categories?: string[];
-  images?: Array<{ url: string }>;
-  price_from?: number;
-  currency?: string;
+  entity_type: Exclude<SearchResultItem['entity_type'], 'live_event'>;
 }
 
 export interface SearchSuggestResponse {

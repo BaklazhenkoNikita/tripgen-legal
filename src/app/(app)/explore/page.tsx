@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, ChevronUp, MapPinned, Sparkles } from 'lucide-react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -14,6 +15,8 @@ import { useHomeFeed, type FeedItem, type HomeFeedResponse } from '@/hooks/useHo
 import { FeedRow } from '@/components/home/FeedRow';
 import { ViatorRow } from '@/components/home/ViatorRow';
 import { FeedItemDrawer } from '@/components/explore/FeedItemDrawer';
+import { PlaceSearchBox } from '@/components/explore/PlaceSearchBox';
+import { cityNamed, citySearchHref } from '@/lib/nav/citySearch';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { Button } from '@/components/ui/Button';
@@ -27,6 +30,7 @@ const TOTAL_CITIES = destinations.length;
 const FALLBACK_CITY = 'Barcelona';
 
 export default function DestinationsPage() {
+  const router = useRouter();
   const { city } = useCity();
   const activeCity = city ?? FALLBACK_CITY;
   const { data: feed, isLoading } = useHomeFeed(activeCity);
@@ -94,6 +98,19 @@ export default function DestinationsPage() {
                 <Link href={`/explore/${destinationSlug(activeCity)}`}>Full guide</Link>
               </Button>
             </Box>
+          </Box>
+
+          <Box sx={{ position: 'relative', zIndex: 2, mb: { xs: 3, md: 3.5 } }}>
+            <PlaceSearchBox
+              size="page"
+              city={activeCity}
+              placeholder={`Search ${activeCity} for a rooftop bar, a rainy day…`}
+              onSearch={(q) => {
+                const other = cityNamed(q);
+                router.push(citySearchHref(other ?? activeCity, other ? {} : { q }));
+              }}
+              onCategory={(category) => router.push(citySearchHref(activeCity, { category }))}
+            />
           </Box>
 
           <Stack spacing={{ xs: 4, md: 5 }}>

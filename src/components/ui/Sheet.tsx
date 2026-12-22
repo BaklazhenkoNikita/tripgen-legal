@@ -113,14 +113,14 @@ export function Sheet({
             <X size={16} aria-hidden />
           </IconButton>
           {!hasTitleBlock ? (
-            <Box component="span" sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+            <Box component="span" sx={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
               {title ?? 'Dialog'}
               {description}
             </Box>
           ) : null}
         </Box>
       ) : (
-        <Box component="span" sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+        <Box component="span" sx={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
           {title ?? 'Dialog'}
           {description}
         </Box>

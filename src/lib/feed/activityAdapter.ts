@@ -5,6 +5,7 @@
  */
 
 import type { TravelActivity } from '@/types';
+import { closedDaysLabel } from '@/lib/closingDays';
 import { getLatLng } from '@/lib/geo/coords';
 import { getActivityImageUrl } from '@/hooks/useActivityPhotos';
 import type { NormalizedFeedDetail } from './itemAdapter';
@@ -37,6 +38,7 @@ export function travelActivityToFeedDetail(
     duration: activity.duration ?? null,
     cost: activity.cost ?? null,
     workingHours: activity.working_hours ?? null,
+    closedDays: closedDaysLabel(activity.closed_weekdays),
     rating: typeof activity.rating === 'number' ? activity.rating : null,
     reviewCount: null,
     eventDate: null,
