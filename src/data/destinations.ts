@@ -218,7 +218,7 @@ export const destinations: Destination[] = [
     days: 3,
     metaTitle: "Lisbon 3-Day Itinerary | Periplo",
     metaDescription: "Discover Lisbon in 3 days — ride vintage trams through hilly neighborhoods, savor pastéis de nata, explore Belém's monuments, and enjoy Atlantic views.",
-    heroImage: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=800&q=80",
     overview: "Lisbon cascades across seven hills above the Tagus River estuary, its pastel-colored buildings and azulejo-tiled facades glowing in the Atlantic light. Three days lets you ride the iconic Tram 28 through the narrow streets of Alfama, Lisbon's oldest neighborhood where Fado music drifts from tiny taverns. The Belém district showcases Portugal's Age of Discovery at the Jerónimos Monastery and the Tower of Belém, both UNESCO World Heritage Sites. Lisbon's food scene punches well above its weight — from custard tarts at Pastéis de Belém (baking since 1837) to fresh grilled sardines at a neighborhood tasca to innovative seafood at contemporary restaurants. The city is also one of Europe's most affordable Western capitals, with excellent wine available for a few euros a glass. The miradouros (viewpoints) scattered across the hills offer stunning panoramas, especially at sunset.",
     highlights: [
       "Ride Tram 28 through Alfama, visit São Jorge Castle for sweeping views, and explore the Fado Museum",
@@ -776,7 +776,7 @@ export const destinations: Destination[] = [
     days: 4,
     metaTitle: "Hong Kong 4-Day Itinerary | Periplo",
     metaDescription: "Plan 4 days in Hong Kong — dazzling skylines, dim sum feasts, Victoria Peak views, vibrant street markets, and a unique East-meets-West culture.",
-    heroImage: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=800&q=80",
     overview: "Hong Kong is a vertical city of superlatives — the world's most dramatic skyline, some of Asia's finest food, an incredibly efficient public transport network, and a cultural identity that blends Cantonese traditions with cosmopolitan modernity. Four days lets you ride the Peak Tram to Victoria Peak for the iconic harbor panorama, take the Star Ferry across Victoria Harbour at sunset, and explore neighborhoods that shift character block by block. Kowloon's Temple Street Night Market and Ladies' Market buzz with energy, while Sheung Wan's antique shops and dried seafood stores preserve old Hong Kong. The food scene is extraordinary: dim sum restaurants serve feather-light har gow and char siu bao, dai pai dong street stalls dish out wonton noodles and roast goose, and the city holds more Michelin-starred restaurants than most European capitals. Beyond the urban core, 70% of Hong Kong is actually countryside — hiking trails, outlying islands, and beaches are just an MTR ride away.",
     highlights: [
       "Ride the Peak Tram to Victoria Peak, explore Central's SOHO district, and take the Star Ferry across the harbor at sunset",
@@ -876,7 +876,7 @@ export const destinations: Destination[] = [
     days: 2,
     metaTitle: "Petra 2-Day Itinerary | Explore the Rose City",
     metaDescription: "Discover the ancient Nabataean city of Petra in 2 days with our detailed itinerary covering the Treasury, Monastery, and hidden trails of Jordan.",
-    heroImage: "https://images.unsplash.com/photo-1573790387438-4da905039392?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1501232060322-aa87215ab531?w=800&q=80",
     overview: "Petra, the legendary Rose City carved into sandstone cliffs, is one of the most extraordinary archaeological sites on Earth. This UNESCO World Heritage Site and one of the New Seven Wonders of the World was the capital of the Nabataean kingdom over two thousand years ago. Approaching through the narrow Siq, a winding gorge flanked by towering rock walls, visitors emerge to the breathtaking sight of Al-Khazneh, the Treasury, with its intricately carved facade glowing pink in the sunlight. But the Treasury is just the beginning. Petra spans a vast area with hundreds of tombs, temples, and monuments carved directly into the rock face. The Monastery, reached by climbing over 800 steps, rewards hikers with an even larger facade and sweeping desert views. The Royal Tombs, the Roman-style theater, and the Colonnaded Street reveal a city that blended Eastern and Western architectural traditions. Two days allows you to explore the main trail and venture to the more remote corners of this ancient marvel, including the stunning viewpoints accessible via back trails.",
     highlights: [
       "Walk through the Siq to the Treasury, then explore the Street of Facades, Royal Tombs, and the Roman Theater along the main trail",
@@ -975,7 +975,7 @@ export const destinations: Destination[] = [
     days: 5,
     metaTitle: "Mexico City 5-Day Itinerary | CDMX Travel Guide",
     metaDescription: "Discover Mexico City in 5 days with our guide to ancient ruins, world-class museums, incredible street food, and vibrant neighborhoods in CDMX.",
-    heroImage: "https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1585464231875-d9ef1f5ad396?w=800&q=80",
     overview: "Mexico City is one of the world's great megalopolises, a sprawling capital where ancient Aztec heritage meets cutting-edge contemporary culture. Built on the ruins of the Aztec capital Tenochtitlán, the city reveals layers of history at every turn, from the Templo Mayor archaeological site in the historic center to the grand Palacio de Bellas Artes. The National Museum of Anthropology is one of the finest museums on the planet, housing an extraordinary collection of pre-Columbian artifacts including the Aztec Sun Stone. The neighborhoods of Roma and Condesa are lined with art deco buildings, leafy parks, and some of the best restaurants in Latin America. Coyoacán, the bohemian quarter where Frida Kahlo lived, charms visitors with its colonial architecture and artisan markets. The food scene is legendary, from street-side taco stands serving al pastor and suadero to innovative fine dining restaurants that have earned global recognition. The nearby pyramids of Teotihuacán offer a jaw-dropping day trip. Five days allows you to experience the rich cultural tapestry, incredible cuisine, and warm hospitality that make Mexico City one of the most exciting destinations in the Americas.",
     highlights: [
       "Explore the Historic Center including the Zócalo, Templo Mayor, Palacio Nacional with Diego Rivera murals, and Palacio de Bellas Artes",
@@ -1307,7 +1307,7 @@ export const destinations: Destination[] = [
     days: 5,
     metaTitle: "Cancun 5-Day Itinerary | Mexico Beach Guide",
     metaDescription: "Plan your perfect 5-day Cancún trip with our guide to turquoise beaches, Mayan ruins, cenotes, snorkeling, and the best of the Riviera Maya.",
-    heroImage: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1510097467424-192d713fd8b2?w=800&q=80",
     overview: "Cancún is Mexico's premier Caribbean resort destination, offering turquoise waters, white-sand beaches, and easy access to some of the most impressive Mayan archaeological sites in the world. The Hotel Zone stretches along a narrow barrier island with the calm Nichupté Lagoon on one side and the stunning Caribbean Sea on the other, lined with resorts, restaurants, and nightclubs. But Cancún's appeal extends far beyond its beaches. The ancient Mayan ruins of Chichén Itzá, one of the New Seven Wonders of the World, are a popular day trip, while the closer ruins of Tulum offer the unique spectacle of clifftop temples overlooking the turquoise sea. The region's cenotes, natural limestone sinkholes filled with crystal-clear water, provide magical swimming and diving experiences. The underwater museum MUSA features over 500 submerged sculptures accessible by snorkeling or diving. Isla Mujeres, a short ferry ride away, offers a laid-back island atmosphere with excellent snorkeling at the southern reef. Downtown Cancún, away from the hotel zone, reveals authentic Mexican culture with local markets, taco stands, and vibrant nightlife. Five days allows you to balance beach relaxation with cultural excursions, water activities, and exploration of the wider Riviera Maya.",
     highlights: [
       "Settle into the Hotel Zone, relax on the beach, and explore the lagoon with kayaking or paddleboarding at sunset",
@@ -1704,7 +1704,7 @@ export const destinations: Destination[] = [
     days: 3,
     metaTitle: "Zurich 3-Day Itinerary | Periplo",
     metaDescription: "Discover Zurich in 3 days with our guide to lakeside promenades, Old Town charm, world-class museums, and stunning Alpine panoramas nearby.",
-    heroImage: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1620563092215-0fbc6b55cfc5?w=800&q=80",
     overview: "Zurich sits at the northern tip of its namesake lake, backed by rolling green hills with the Swiss Alps visible on clear days. Switzerland's largest city blends financial sophistication with a surprisingly creative spirit. The cobblestoned Altstadt (Old Town) features medieval guild houses, the twin towers of Grossmünster cathedral, and the narrow lanes of Niederdorf with their boutiques and cafes. The Kunsthaus museum holds one of Europe's most important art collections, spanning from medieval works to contemporary installations. Along the lake, manicured promenades invite leisurely walks, while the Limmat River cuts through the city center past elegant 19th-century buildings. Zurich's culinary scene ranges from traditional cheese fondue to innovative farm-to-table dining. Three days gives you time to explore the cultural landmarks, enjoy the lakeside lifestyle, and take a scenic excursion to nearby mountain viewpoints.",
     highlights: [
       "Explore the Altstadt, visiting Grossmünster, Fraumünster with its Chagall windows, and the charming Lindenhof viewpoint",
@@ -1767,7 +1767,7 @@ export const destinations: Destination[] = [
     days: 3,
     metaTitle: "Krakow 3-Day Itinerary | Periplo",
     metaDescription: "Plan 3 days in Krakow with our guide to Wawel Castle, the medieval Old Town, Kazimierz district, and essential day trips to nearby landmarks.",
-    heroImage: "https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=800&q=80",
+    heroImage: "https://images.weserv.nl/?url=https%3A%2F%2Fd3dqioy2sca31t.cloudfront.net%2FProjects%2Fcms%2Fproduction%2F000%2F021%2F686%2Foriginal%2F7769ca3e823e33c8e567c12e452bce5c%2Fpoland-krakow-market-square-021617-az.jpg&w=1200&output=webp",
     overview: "Krakow is Poland's cultural capital, a city that emerged from World War II with its medieval core remarkably intact. The vast Rynek Główny, Europe's largest medieval square, is dominated by the Gothic Cloth Hall and the trumpet call that sounds hourly from St. Mary's Basilica. Wawel Castle and Cathedral complex sits on a limestone hill above the Vistula River, centuries of Polish royal history contained within its walls. The Kazimierz district, once the center of Jewish life in Krakow, has been reborn as the city's most vibrant neighborhood, filled with atmospheric cafes, street art, and live music venues. The Wieliczka Salt Mine, a UNESCO site just outside the city, features underground chapels carved entirely from salt. Krakow is also remarkably affordable, with excellent restaurants and bars offering outstanding value. Three days gives you time for the essential sights plus meaningful encounters with the city's complex history.",
     highlights: [
       "Explore the Old Town, Rynek Główny square, St. Mary's Basilica, and the underground museum beneath the market square",
@@ -1829,7 +1829,7 @@ export const destinations: Destination[] = [
     days: 4,
     metaTitle: "Reykjavik 4-Day Itinerary | Periplo",
     metaDescription: "Experience Reykjavik and Iceland's Golden Circle in 4 days — geysers, waterfalls, the Blue Lagoon, and the world's northernmost capital city.",
-    heroImage: "https://images.unsplash.com/photo-1504233529578-6d46baba6d34?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1606130503037-6a8ef67c9d2d?w=800&q=80",
     overview: "Reykjavik is the world's northernmost capital, a colorful city of just 130,000 people that punches far above its weight in culture, cuisine, and proximity to extraordinary natural wonders. The iconic Hallgrímskirkja church towers over a downtown of corrugated-iron houses painted in bold primary colors, while the Harpa concert hall's geometric glass facade reflects the harbor light. Beyond the city, Iceland's landscape is otherworldly — the Golden Circle route takes you past the erupting Strokkur geyser, the thundering Gullfoss waterfall, and the tectonic rift valley at Þingvellir National Park. The Blue Lagoon's milky-blue geothermal waters provide a surreal bathing experience. Reykjavik's dining scene has blossomed, with Nordic-inspired restaurants showcasing Icelandic lamb, fresh seafood, and fermented specialties. Four days allows you to explore the compact city center and venture out to the geological marvels that make Iceland unlike anywhere else on Earth.",
     highlights: [
       "Explore downtown Reykjavik, Hallgrímskirkja church, the Old Harbour, and the Harpa concert hall",
@@ -2228,7 +2228,7 @@ export const destinations: Destination[] = [
     days: 3,
     metaTitle: "Victoria Falls 3-Day Itinerary | Periplo",
     metaDescription: "Experience Victoria Falls in 3 days — the world's largest waterfall, thrilling adventure activities, wildlife encounters, and Zambezi River sunsets.",
-    heroImage: "https://images.unsplash.com/photo-1484318571209-661cf29a69c3?w=800&q=80",
+    heroImage: "https://i.natgeofe.com/n/177faece-da85-4458-ad91-3b83a89af602/92754.jpg",
     overview: "Victoria Falls, known locally as Mosi-oa-Tunya (The Smoke That Thunders), is one of the most awe-inspiring natural wonders on Earth. At 1,708 meters wide and 108 meters tall, it is the largest sheet of falling water in the world, sending up a plume of spray visible from 30 kilometers away. The town of Victoria Falls on the Zimbabwean side provides the best viewing angles, with a network of rainforest paths along the gorge rim offering increasingly dramatic perspectives. Beyond the falls themselves, the area is an adventure capital — bungee jumping from the Victoria Falls Bridge, white-water rafting through the Batoka Gorge, helicopter flights over the cascade, and microlight aircraft rides. The Zambezi River upstream provides peaceful sunset cruises where hippos surface and elephants drink at the water's edge. The surrounding national park supports wildlife including elephant, buffalo, and warthog. Three days gives you time to fully experience the falls from every angle and enjoy the adventure activities that make this destination unforgettable.",
     highlights: [
       "Spend a full morning exploring Victoria Falls from the Zimbabwe side, walking through the rain forest paths along the gorge rim",
@@ -2550,7 +2550,7 @@ export const destinations: Destination[] = [
     days: 3,
     metaTitle: "San Sebastián 3-Day Itinerary | Periplo",
     metaDescription: "Discover San Sebastián in 3 days — pintxos crawls through the old town, surfing at Zurriola Beach, and stunning views from Monte Igueldo.",
-    heroImage: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80",
+    heroImage: "https://media.cntraveller.com/photos/64d0bac38fda363db57f28db/16:9/w_1600,c_limit/san%20sebastian-GettyImages-1151937563.jpeg",
     overview: "San Sebastián is widely considered the food capital of Spain and one of Europe's finest culinary destinations, with more Michelin stars per capita than almost anywhere on earth. The city's old town (Parte Vieja) is packed with pintxos bars where exquisite bite-sized dishes line the counters. Beyond food, San Sebastián offers La Concha — regularly voted one of the world's best urban beaches — the surfing waves of Zurriola, and panoramic views from Monte Igueldo and Monte Urgull. This Basque Country gem combines world-class gastronomy with natural beauty, compact enough to explore entirely on foot in three rewarding days.",
     highlights: [
       "Pintxos crawl through the old town, swim at La Concha Beach, and hike Monte Urgull for sunset views",
@@ -2645,7 +2645,7 @@ export const destinations: Destination[] = [
     days: 3,
     metaTitle: "Naples 3-Day Itinerary | Periplo",
     metaDescription: "Discover Naples in 3 days — the best pizza in the world, Pompeii ruins, the Amalfi Coast, and Naples' raw, electric energy. Free AI itinerary.",
-    heroImage: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800&q=80",
+    heroImage: "https://images.weserv.nl/?url=https%3A%2F%2Fsafeandhealthytravel.com%2Fwp-content%2Fuploads%2F2023%2F01%2FNapoli-zicht-op-de-Vesuvius-scaled.jpg&w=1200&output=webp",
     overview: "Naples is raw, chaotic, beautiful, and home to the best pizza on the planet. This is where pizza was invented, and a margherita from Da Michele or Sorbillo is a near-religious experience. The city's historic center is a UNESCO World Heritage site — a labyrinth of narrow streets, baroque churches, and underground Greek-Roman tunnels. The Archaeological Museum houses treasures from Pompeii and Herculaneum, both just 30 minutes away by train. Naples is also the gateway to the Amalfi Coast, Capri, and Mount Vesuvius. It's grittier than Rome or Florence, but that energy is exactly what draws travelers who want to experience Italy at its most authentic.",
     highlights: [
       "Explore Spaccanapoli and the historic center, eat pizza at L'Antica Pizzeria Da Michele, visit Naples Underground",
@@ -2677,7 +2677,7 @@ export const destinations: Destination[] = [
     days: 4,
     metaTitle: "Amalfi Coast 4-Day Itinerary | Periplo",
     metaDescription: "Plan 4 days on the Amalfi Coast — Positano, Ravello, the Path of the Gods, and coastal villages perched above the Mediterranean.",
-    heroImage: "https://images.unsplash.com/photo-1498307833015-e7b400441eb8?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1612698093158-e07ac200d44e?w=800&q=80",
     overview: "The Amalfi Coast is a 50-kilometer stretch of Italy's most dramatic coastline where pastel villages cling to cliffsides above turquoise water. Positano tumbles down to a pebble beach in cascading bougainvillea, Ravello sits high above with gardens and concert halls overlooking the sea, and Amalfi town centers on a stunning 9th-century cathedral. The Path of the Gods hiking trail connects Agerola to Positano through terraced lemon groves with views that justify the name. This 4-day itinerary guides you through the coast's highlights while avoiding the worst crowds, with tips on ferry routes, bus timing, and the hidden beaches that most visitors miss.",
     highlights: [
       "Arrive in Positano — explore the village's steep lanes, boutiques, and Spiaggia Grande beach",
