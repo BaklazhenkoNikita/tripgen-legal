@@ -10,6 +10,8 @@ export function destinationSlug(destination: string | null | undefined): string 
   return destination
     .trim()
     .toLowerCase()
+    // "Málaga" → "malaga", not "mlaga".
+    .normalize('NFKD')
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/\s+/g, '-');
 }
@@ -26,5 +28,5 @@ export function slugToCity(slug: string): string {
   } catch {
     // Malformed escape — humanise the raw slug instead of throwing.
   }
-  return displayPlaceName(decoded.replace(/-/g, ' '));
+  return displayPlaceName(decoded.replace(/[-+]/g, ' '));
 }

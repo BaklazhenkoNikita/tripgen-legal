@@ -29,11 +29,15 @@ const nextConfig: NextConfig = {
   // repo's lockfile when this app is built standalone.
   outputFileTracingRoot: __dirname,
   async redirects() {
-    return LEGAL_SLUGS.map((slug) => ({
-      source: `/${slug}`,
-      destination: `/legal/${slug}`,
-      permanent: true,
-    }));
+    return [
+      ...LEGAL_SLUGS.map((slug) => ({
+        source: `/${slug}`,
+        destination: `/legal/${slug}`,
+        permanent: true,
+      })),
+      // Links handed out in AI chats before 2026-12-22 used this address.
+      { source: '/destinations/:slug', destination: '/explore/:slug', permanent: true },
+    ];
   },
   async rewrites() {
     // Proxy backend API calls — /api/* not matched by a local Next route
