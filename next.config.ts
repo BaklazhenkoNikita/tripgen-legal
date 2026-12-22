@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
       })),
       // Links handed out in AI chats before 2026-12-22 used this address.
       { source: '/destinations/:slug', destination: '/explore/:slug', permanent: true },
+      // A plan from an AI chat used to open its city's page.
+      {
+        source: '/explore/:slug',
+        has: [{ type: 'query', key: 'mcp_draft', value: '(?<draft>drf_[0-9a-f]+)' }],
+        destination: '/plan/:draft',
+        permanent: false,
+      },
     ];
   },
   async rewrites() {

@@ -95,6 +95,11 @@ export const endpoints = {
   publicTemplateVote: (slug: string) =>
     `${API_BASE_URL}/api/trips/public/${encodeURIComponent(slug)}/vote`,
 
+  // --- Plans made in an AI chat ---
+  chatPlan: (draftId: string) => `${API_BASE_URL}/api/mcp/drafts/${encodeURIComponent(draftId)}`,
+  chatPlanSave: (draftId: string) =>
+    `${API_BASE_URL}/api/mcp/drafts/${encodeURIComponent(draftId)}/save`,
+
   // --- Trip-level V1 AI actions ---
   tripSurprise: (id: string, day: number) =>
     `${API_BASE_URL}/api/trips/${encodeURIComponent(id)}/surprise/${day}`,

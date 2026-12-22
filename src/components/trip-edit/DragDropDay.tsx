@@ -196,6 +196,11 @@ export function DragDropDay({
               ) : null}
             </Typography>
           ) : null}
+          {day.notes ? (
+            <Typography sx={{ ...textScale.support, mt: 0.75, maxWidth: '60ch', color: 'text.primary' }}>
+              {day.notes}
+            </Typography>
+          ) : null}
         </Box>
 
         {hasAiActions || hasDayMenu ? (

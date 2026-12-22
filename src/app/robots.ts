@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
           '/trip',
           '/history',
           '/onboarding',
+          '/plan/',
           '/handoff',
           '/shared',
         ],
