@@ -103,7 +103,7 @@ export function CitySearchResults({
         <EmptyState
           icon={<Search size={20} />}
           title={`Nothing for “${query}” in ${city} yet`}
-          description="Try fewer words, or a neighbourhood or kind of place."
+          description="Try fewer words, or a neighborhood or kind of place."
           variant="subtle"
           action={<Button variant="secondary" size="sm" onClick={onClear}>Back to all {city}</Button>}
         />

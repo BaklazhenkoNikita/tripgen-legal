@@ -215,7 +215,7 @@ export function CityOverviewDetails({
       <Stack id={controlsId} spacing={2.5}>
         {info.neighborhoods?.length ? (
           <SectionCard>
-            <SectionTitle>Neighbourhoods</SectionTitle>
+            <SectionTitle>Neighborhoods</SectionTitle>
             <Box
               component="dl"
               sx={{
